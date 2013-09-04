@@ -1,0 +1,1 @@
+[The Internet of Things @ Eclipse](http://java.dzone.com/articles/internet-things-eclipse)
