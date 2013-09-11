@@ -36,10 +36,12 @@ cd ../../owncloud
 ### Add OpenShift-specific files
 Note: Obtain these files from one of the repositories listed above under References
 
+**autoconfig.php**
+
 `owncloud/php/config/autoconfig.php`
 * see http://doc.owncloud.org/server/5.0/admin_manual/configuration/configuration_automation.html
 
-OpenShift [action hooks](https://www.openshift.com/developers/deploying-and-building-applications)
+**OpenShift [action hooks](https://www.openshift.com/developers/deploying-and-building-applications)**
 
 `owncloud/.openshift/action_hooks/pre_build`
 * Restores an existing configuration file and removes the autoconfig script above for succeeding pushes.
