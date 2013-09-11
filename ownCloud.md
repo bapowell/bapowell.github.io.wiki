@@ -54,7 +54,7 @@ __**Note: Make these action hook files executable**__
 `owncloud/.openshift/action_hooks/post_deploy`
 * During the first push, it will auto-configure (using autoconfig.php) the ownCloud instance. For succeeding deployments, it will ensure that an existing configuration is used (creates a symbolic link from `$OPENSHIFT_REPO_DIR/php/config/config.php` to `$OPENSHIFT_DATA_DIR/$OPENSHIFT_APP_NAME-config.php`)
 
-**cron**
+**Cron**
 
 Some ownCloud apps such as News require background jobs to run regularly (this was the reason OpenShift's cron-1.4 cartridge was included above when creating the app)
 
@@ -64,7 +64,7 @@ To run every 15 minutes add the following job script:
 
 `owncloud/.openshift/cron/minutely/owncloud.sh`
 
-Make sure to enable the system cron in ownCloud's Admin settings page.
+Make sure to enable the system cron in ownCloud's Admin settings page (note that this was set by default for v5.0.11 install)
 
 ### Commit and deploy to OpenShift
 Note: Make sure git user.name and user.email have been set appropriately.
@@ -79,16 +79,17 @@ git push
 ### Log in and start using ownCloud on OpenShift
 
 * Go to https://owncloud-$yourdomain.rhcloud.com
-* Use admin/OpenShiftAdmin as the default first-time credentials. **Change this ASAP**
+* Use admin/OpenShiftAdmin as the default first-time credentials. **Change this ASAP (under "admin" drop-down menu, select Personal)**
 
 
 ## Other considerations
 
-forcessl
+### Force SSL  (strongly encouraged)
 https://owncloud-$yourdomain.rhcloud.com
 
 
-### (optional) Add alias to give your ownCloud site its own web address
+### Add alias to give your ownCloud site its own web address
 ```bash
 rhc alias add owncloud your.alias.goes.here
 ```
+Note that you'll also need to change your domain's DNS configuration (e.g. add a CNAME entry to point to https://owncloud-$yourdomain.rhcloud.com)
