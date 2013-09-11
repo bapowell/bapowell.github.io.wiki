@@ -42,6 +42,7 @@ Note: Obtain these files from one of the repositories listed above under Referen
 * see http://doc.owncloud.org/server/5.0/admin_manual/configuration/configuration_automation.html
 
 **OpenShift [action hooks](https://www.openshift.com/developers/deploying-and-building-applications)**
+__Note: Make the action hook files executable__
 
 `owncloud/.openshift/action_hooks/pre_build`
 * Restores an existing configuration file and removes the autoconfig script above for succeeding pushes.
