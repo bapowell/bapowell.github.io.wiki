@@ -36,16 +36,23 @@ cd ../../owncloud
 ### Add OpenShift-specific files
 Note: Obtain these files from one of the repositories listed above under References
 
-* owncloud/php/config/autoconfig.php  (see http://doc.owncloud.org/server/5.0/admin_manual/configuration/configuration_automation.html)
+`owncloud/php/config/autoconfig.php`
+* see http://doc.owncloud.org/server/5.0/admin_manual/configuration/configuration_automation.html
 
+OpenShift [action hooks](https://www.openshift.com/developers/deploying-and-building-applications)
+
+`owncloud/.openshift/action_hooks/pre_build`
+* Restores an existing configuration file and removes the autoconfig script above for succeeding pushes.
+
+`owncloud/.openshift/action_hooks/deploy`
+* Ensures that the MySQL cartridge is available.
+
+`owncloud/.openshift/action_hooks/post_deploy`
+* During the first push, it will autoconfigure the ownCloud instance. For succeeding deployments, it will ensure that an existing configuration is used.
+
+
+1. asdf
 2. asdf
-
-** test2
-```bash
-Add script to auto-configure ownCloud.
-
-In ~/projects/owncloud/php/config/autoconfig.php:
-```
 
 http://owncloud-$yourdomain.rhcloud.com
 
