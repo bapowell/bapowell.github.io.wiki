@@ -84,11 +84,16 @@ git push
 
 ## Other considerations
 
-### Force SSL  (strongly encouraged)
-https://owncloud-$yourdomain.rhcloud.com
+### Force SSL so all access is via https URL  (strongly encouraged)
+
+This can be changed in one of two ways:
+
+1. Add `'forcessl' => true,'` to ownCloud config file (`$OPENSHIFT_DATA_DIR/$OPENSHIFT_APP_NAME-config.php`)
+2. Log in to your ownCloud instance and in the Admin menu (admin -> Admin) check the "Enforce HTTPS" box under the Security heading. Note that this adds the 'forcessl' entry to the config file.
 
 
 ### Add alias to give your ownCloud site its own web address
+
 ```bash
 rhc alias add owncloud your.alias.goes.here
 ```
