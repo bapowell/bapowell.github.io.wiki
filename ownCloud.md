@@ -10,7 +10,7 @@
 
 ## Install
 
-### Create app on OpenShift (and creates local git repository)
+### Create app on OpenShift (and creates local app git repository)
 ```bash
 rhc app create owncloud php-5.3 mysql-5.1 cron-1.4
 rhc app show owncloud
@@ -19,7 +19,9 @@ rm php/index.php
 rm php/health_check.php
 ```
 
-### Download latest ownCloud (using 5.0.11 for these instructions)
+### Download latest ownCloud and install to local app repository
+Note: using 5.0.11 for these instructions
+
 ```bash
 cd ..  # back out of the owncloud app directory
 mkdir owncloud-5.0.11
@@ -28,9 +30,32 @@ wget http://download.owncloud.org/community/owncloud-5.0.11.tar.bz2
 tar xjvf owncloud-5.0.11.tar.bz2
 cd owncloud
 rsync -av . ../../owncloud/php/
+cd ../../owncloud
 ```
 
-### 
+### Add OpenShift-specific files
+Note: Obtain these files from one of the repositories listed above under References
+
+* owncloud/php/config/autoconfig.php  (see http://doc.owncloud.org/server/5.0/admin_manual/configuration/configuration_automation.html)
+
+2. asdf
+
+** test2
+```bash
+Add script to auto-configure ownCloud.
+
+In ~/projects/owncloud/php/config/autoconfig.php:
+```
+
+http://owncloud-$yourdomain.rhcloud.com
+
+## Other considerations
+
+forcessl
+https://owncloud-$yourdomain.rhcloud.com
+
+
+### (optional) Add alias to give your ownCloud site its own web address
 ```bash
 rhc alias add owncloud your.alias.goes.here
 ```
