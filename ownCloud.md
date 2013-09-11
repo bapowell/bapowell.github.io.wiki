@@ -43,7 +43,7 @@ Note: Obtain these files from one of the repositories listed above under Referen
 
 **OpenShift [action hooks](https://www.openshift.com/developers/deploying-and-building-applications)**
 
-__Note: Make the action hook files executable__
+__**Note: Make these action hook files executable**__
 
 `owncloud/.openshift/action_hooks/pre_build`
 * Restores an existing configuration file (located in the $OPENSHIFT_DATA_DIR directory) and removes the autoconfig.php script above for succeeding pushes.
@@ -54,9 +54,18 @@ __Note: Make the action hook files executable__
 `owncloud/.openshift/action_hooks/post_deploy`
 * During the first push, it will auto-configure (using autoconfig.php) the ownCloud instance. For succeeding deployments, it will ensure that an existing configuration is used (creates a symbolic link from `$OPENSHIFT_REPO_DIR/php/config/config.php` to `$OPENSHIFT_DATA_DIR/$OPENSHIFT_APP_NAME-config.php`)
 
+**cron**
 
-1. asdf
-2. asdf
+Some ownCloud apps such as News require background jobs to run regularly (this was the reason OpenShift's cron-1.4 cartridge was included above when creating the app)
+
+__**Note: Make cron script file is executable**__
+
+Cron jobs go in owncloud/.openshift/cron/ under the respective periods. To run every 15 minutes add the following job script
+
+`owncloud/.openshift/cron/minutely/owncloud.sh`
+
+
+
 
 http://owncloud-$yourdomain.rhcloud.com
 
