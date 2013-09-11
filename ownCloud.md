@@ -3,14 +3,14 @@
 ## Notes
 * The instructions below are for manually installing the latest version of ownCloud. If not interested in the latest version (or if the QuickStart has been updated to the latest), then follow the QuickStart instructions for a simpler install.
 
-## References
+### References
 * [@iandexter blog](http://blog.iandexter.net/2013/08/owncloud-on-openshift.html)
 * [@ichristo github](https://github.com/ichristo/owncloud-openshift-quickstart)
 * [Official OpenShift QuickStart](https://www.openshift.com/quickstarts/owncloud)
 
 ## Install
 
-### Create app on OpenShift (and creates local app git repository)
+### Create app on OpenShift (creates local app git repository)
 ```bash
 rhc app create owncloud php-5.3 mysql-5.1 cron-1.4
 rhc app show owncloud
@@ -58,16 +58,29 @@ __**Note: Make these action hook files executable**__
 
 Some ownCloud apps such as News require background jobs to run regularly (this was the reason OpenShift's cron-1.4 cartridge was included above when creating the app)
 
-__**Note: Make cron script file is executable**__
+__**Note: Make cron script file executable**__
 
-Cron jobs go in owncloud/.openshift/cron/ under the respective periods. To run every 15 minutes add the following job script
+To run every 15 minutes add the following job script:
 
 `owncloud/.openshift/cron/minutely/owncloud.sh`
 
+Make sure to enable the system cron in ownCloud's Admin settings page.
 
+### Commit and deploy to OpenShift
+Note: Make sure git user.name and user.email have been set appropriately.
 
+```bash
+(assume currently in the owncloud app directory)
+git add .
+git commit -a -m "Initial deploy of ownCloud v5.0.11 to OpenShift"
+git push
+```
 
-http://owncloud-$yourdomain.rhcloud.com
+### Log in and start using ownCloud on OpenShift
+
+* Go to https://owncloud-$yourdomain.rhcloud.com
+* Use admin/OpenShiftAdmin as the default first-time credentials. **Change this ASAP**
+
 
 ## Other considerations
 
