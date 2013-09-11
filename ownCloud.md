@@ -11,7 +11,7 @@
 ## Install
 
 ### Create app on OpenShift (and creates local git repository)
-```Shell
+```bash
 rhc app create owncloud php-5.3 mysql-5.1 cron-1.4
 rhc app show owncloud
 cd owncloud
@@ -19,18 +19,18 @@ rm php/index.php
 rm php/health_check.php
 ```
 
-### Download latest ownCloud 
-```
+### Download latest ownCloud (using 5.0.11 for these instructions)
+```bash
 cd ..  # back out of the owncloud app directory
-mkdir ~/projects/owncloud-dist 
-cd ~/projects/owncloud-dist
-wget http://download.owncloud.org/community/owncloud-5.0.10.tar.bz2
-tar xjvf owncloud-5.0.10.tar.bz2
+mkdir owncloud-5.0.11
+cd owncloud-5.0.11
+wget http://download.owncloud.org/community/owncloud-5.0.11.tar.bz2
+tar xjvf owncloud-5.0.11.tar.bz2
 cd owncloud
-rsync -av . ~/projects/owncloud/php/
+rsync -av . ../../owncloud/php/
 ```
 
 ### 
-```
+```bash
 rhc alias add owncloud your.alias.goes.here
 ```
