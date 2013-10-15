@@ -23,14 +23,16 @@ rm php/health_check.php
 Note: using 5.0.11 for these instructions
 
 ```bash
-cd ..  # back out of the owncloud app directory
+cd ..   # back out of the owncloud app directory
 mkdir owncloud-5.0.11
 cd owncloud-5.0.11
 wget http://download.owncloud.org/community/owncloud-5.0.11.tar.bz2
 tar xjvf owncloud-5.0.11.tar.bz2
-cd owncloud
+cd owncloud   # now in owncloud-5.0.11/owncloud directory
 rsync -av . ../../owncloud/php/
-cd ../../owncloud
+cd ../..
+# optional clean-up:  rm -rf  owncloud-5.0.11.tar.bz2  owncloud-5.0.11/
+cd owncloud
 ```
 
 ### Add OpenShift-specific files
