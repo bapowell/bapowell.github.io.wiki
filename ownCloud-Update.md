@@ -42,10 +42,9 @@ mkdir owncloud-5.0.12
 cd owncloud-5.0.12
 wget http://download.owncloud.org/community/owncloud-5.0.12.tar.bz2
 tar xjvf owncloud-5.0.12.tar.bz2
-cd owncloud   # now in owncloud-5.0.12/owncloud directory
-rsync -av . ../../owncloud/php/
-cd ../..
-# optional clean-up:  rm -rf  owncloud-5.0.11.tar.bz2  owncloud-5.0.11/
+cd ..
+rsync --inplace -rtv owncloud-5.0.12/owncloud/ owncloud/
+# optional clean-up:  rm -rf  owncloud-5.0.12/
 cd owncloud
 ```
 
