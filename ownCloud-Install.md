@@ -1,4 +1,4 @@
-# ownCloud on OpenShift
+# Installing ownCloud on OpenShift
 
 ## Notes
 * The instructions below are for manually installing the latest version of ownCloud. If not interested in the latest version (or if the QuickStart has been updated to the latest), then follow the QuickStart instructions for a simpler install.
