@@ -1,22 +1,20 @@
-# ownCloud on OpenShift
+# Updating (point release) ownCloud on OpenShift
 
 ## Notes
-* The instructions below are for manually installing the latest version of ownCloud. If not interested in the latest version (or if the QuickStart has been updated to the latest), then follow the QuickStart instructions for a simpler install.
+* The instructions below are for manually updating to the latest point release of ownCloud (e.g. v5.0.11 to v5.0.12).
 
 ### References
-* [@iandexter blog](http://blog.iandexter.net/2013/08/owncloud-on-openshift.html)
-* [@ichristo github](https://github.com/ichristo/owncloud-openshift-quickstart)
-* [Official OpenShift QuickStart](https://www.openshift.com/quickstarts/owncloud)
+* [Updating ownCloud, official docs](http://doc.owncloud.org/server/5.0/admin_manual/maintenance/update.html
 
-## Install
+## Update
 
-### Create app on OpenShift (creates local app git repository)
+### Login to OpenShift
 ```bash
-rhc app create owncloud php-5.3 mysql-5.1 cron-1.4
-rhc app show owncloud
+rhc account --rhlogin {account email address}
+rhc app show owncloud   # just to verify this is the correct account and app
 cd owncloud
-rm php/index.php
-rm php/health_check.php
+git status   # make sure everything is clean
+cd ..
 ```
 
 ### Download latest ownCloud and install to local app repository
