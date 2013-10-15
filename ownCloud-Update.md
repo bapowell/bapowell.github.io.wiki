@@ -22,7 +22,7 @@ cd [local OpenShift git repository]
 rsync -a owncloud/ owncloud_backup_$(date +"%Y%m%d")/
 ```
 
-## Update
+## [Update](http://doc.owncloud.org/server/5.0/admin_manual/maintenance/update.html)
 
 ### Login to OpenShift
 ```bash
