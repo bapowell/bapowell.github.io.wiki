@@ -6,18 +6,27 @@
 ### References
 * [Updating ownCloud, official docs](http://doc.owncloud.org/server/5.0/admin_manual/maintenance/update.html)
 
-## Update
+## [Backup](http://doc.owncloud.org/server/5.0/admin_manual/maintenance/backup.html)
 
-### [Backup](http://doc.owncloud.org/server/5.0/admin_manual/maintenance/backup.html) the ownCloud files and database
+### Backup the ownCloud database
 ```bash
 ssh to OpenShift
 # The following assumes using MySQL for the ownCloud database:
-mysqldump --lock-tables -u ${OPENSHIFT_MYSQL_DB_USERNAME} --password=${OPENSHIFT_MYSQL_DB_PASSWORD} -h $OPENSHIFT_MYSQL_DB_HOST -P $OPENSHIFT_MYSQL_DB_PORT $OPENSHIFT_GEAR_NAME > $OPENSHIFT_DATA_DIR/${OPENSHIFT_GEAR_NAME}_db_backup_$(date +%Y%m%d).sql
+mysqldump --lock-tables -u ${OPENSHIFT_MYSQL_DB_USERNAME} --password=${OPENSHIFT_MYSQL_DB_PASSWORD} -h $OPENSHIFT_MYSQL_DB_HOST -P $OPENSHIFT_MYSQL_DB_PORT $OPENSHIFT_GEAR_NAME > $OPENSHIFT_DATA_DIR/${OPENSHIFT_GEAR_NAME}_db_backup_$(date +"%Y%m%d").sql
+exit
 ```
+
+### Backup the ownCloud files (in local git repository)
+```bash
+cd [local OpenShift git repository]
+rsync -a owncloud/ owncloud_backup_$(date +"%Y%m%d")/
+```
+
+## Update
 
 ### Login to OpenShift
 ```bash
-cd [local git repository for owncloud app]
+cd [local OpenShift git repository]
 rhc account --rhlogin [account email address]
 rhc app show owncloud   # just to verify this is the correct account and app
 cd owncloud
