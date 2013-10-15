@@ -4,9 +4,11 @@
 * The instructions below are for manually updating to the latest point release of ownCloud (e.g. v5.0.11 to v5.0.12).
 
 ### References
-* [Updating ownCloud, official docs](http://doc.owncloud.org/server/5.0/admin_manual/maintenance/update.html
+* [Updating ownCloud, official docs](http://doc.owncloud.org/server/5.0/admin_manual/maintenance/update.html)
 
 ## Update
+
+### [Backup](http://doc.owncloud.org/server/5.0/admin_manual/maintenance/backup.html) the ownCloud files and database
 
 ### Login to OpenShift
 ```bash
@@ -14,19 +16,18 @@ rhc account --rhlogin {account email address}
 rhc app show owncloud   # just to verify this is the correct account and app
 cd owncloud
 git status   # make sure everything is clean
-cd ..
 ```
 
 ### Download latest ownCloud and install to local app repository
-Note: using 5.0.11 for these instructions
+Note: using 5.0.12 for these instructions
 
 ```bash
 cd ..   # back out of the owncloud app directory
-mkdir owncloud-5.0.11
-cd owncloud-5.0.11
-wget http://download.owncloud.org/community/owncloud-5.0.11.tar.bz2
-tar xjvf owncloud-5.0.11.tar.bz2
-cd owncloud   # now in owncloud-5.0.11/owncloud directory
+mkdir owncloud-5.0.12
+cd owncloud-5.0.12
+wget http://download.owncloud.org/community/owncloud-5.0.12.tar.bz2
+tar xjvf owncloud-5.0.12.tar.bz2
+cd owncloud   # now in owncloud-5.0.12/owncloud directory
 rsync -av . ../../owncloud/php/
 cd ../..
 # optional clean-up:  rm -rf  owncloud-5.0.11.tar.bz2  owncloud-5.0.11/
