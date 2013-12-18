@@ -2,9 +2,11 @@
 
 ## Notes
 * The instructions below are for manually updating to the latest point release of ownCloud (e.g. v5.0.11 to v5.0.12).
+* You can also try using the ownCloud updater plugin called "Updater", which is an internal app that is present in the ownCloud installation. See the link below under References for instructions.
 
 ### References
-* [Updating ownCloud, official docs](http://doc.owncloud.org/server/5.0/admin_manual/maintenance/update.html)
+* [Updating ownCloud 6, official docs](http://doc.owncloud.org/server/6.0/admin_manual/maintenance/update.html)
+* [Updating ownCloud 5, official docs](http://doc.owncloud.org/server/5.0/admin_manual/maintenance/update.html)
 
 ## [Backup](http://doc.owncloud.org/server/5.0/admin_manual/maintenance/backup.html)
 
