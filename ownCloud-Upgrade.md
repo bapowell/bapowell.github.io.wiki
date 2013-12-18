@@ -9,6 +9,8 @@
 
 ## [Backup](http://doc.owncloud.org/server/6.0/admin_manual/maintenance/backup.html)
 
+### Deactivate all third-party applications.
+
 ### Backup the ownCloud database
 ```bash
 ssh to OpenShift
@@ -32,6 +34,13 @@ rhc account --rhlogin [account email address]
 rhc app show owncloud   # just to verify this is the correct account and app
 cd owncloud
 git status   # make sure everything is clean
+```
+
+### In the local git repository, delete everything from the ownCloud installation directory, except data and config (note that data/ may not exist in this directory).
+```bash
+# assuming at this point that you're in the owncloud app directory
+cd php
+ls | grep -v 'data\|config' | xargs rm -r
 ```
 
 ### Download latest ownCloud and install to local app repository
