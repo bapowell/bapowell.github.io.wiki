@@ -47,7 +47,7 @@ ls | grep -v 'data\|config' | xargs rm -r
 Note: using 6.0.0a for these instructions
 
 ```bash
-cd ..   # back out of the owncloud app directory
+cd ../..   # back out of the owncloud app directory
 mkdir owncloud-6.0.0a
 cd owncloud-6.0.0a
 wget http://download.owncloud.org/community/owncloud-6.0.0a.tar.bz2
@@ -65,7 +65,7 @@ Note: Make sure git user.name and user.email have been set appropriately.
 ```bash
 (assume currently in the owncloud app directory)
 git add .
-git commit -a -m "Update of ownCloud from v5.0.11 to v5.0.12"
+git commit -a -m "Upgrade of ownCloud from v5.0.13 to v6.0.0a"
 git push
 ```
 
