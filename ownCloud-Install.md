@@ -45,9 +45,9 @@ Note: Obtain these files from one of the repositories listed above under Referen
 
 **OpenShift [action hooks](https://www.openshift.com/developers/deploying-and-building-applications)**
 
-__**Note: Make these action hook files executable**__
+__Note: Make these action hook files executable__
 
-__**Note: For OpenShift PHP 5.4, php directory doesn't exist, so had to modify pre_build and post_deploy files to remove it from paths **__
+__Note: For OpenShift PHP 5.4, php directory doesn't exist, so had to modify pre_build and post_deploy files to remove it from paths__
 
 `owncloud/.openshift/action_hooks/pre_build`
 * Restores an existing configuration file (located in the $OPENSHIFT_DATA_DIR directory) and removes the autoconfig.php script above for succeeding pushes.
