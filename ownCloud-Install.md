@@ -46,6 +46,7 @@ Note: Obtain these files from one of the repositories listed above under Referen
 **OpenShift [action hooks](https://www.openshift.com/developers/deploying-and-building-applications)**
 
 __**Note: Make these action hook files executable**__
+
 __**Note: For OpenShift PHP 5.4, php directory doesn't exist, so had to modify pre_build and post_deploy files to remove it from paths **__
 
 `owncloud/.openshift/action_hooks/pre_build`
@@ -62,13 +63,14 @@ __**Note: For OpenShift PHP 5.4, php directory doesn't exist, so had to modify p
 Some ownCloud apps such as News require background jobs to run regularly (this was the reason OpenShift's cron-1.4 cartridge was included above when creating the app)
 
 __**Note: Make cron script file executable**__
+
 __**Note: For OpenShift PHP 5.4, php directory doesn't exist, so had to modify owncloud.sh to remove it from paths **__
 
 To run every 15 minutes add the following job script:
 
 `owncloud/.openshift/cron/minutely/owncloud.sh`
 
-Make sure to enable the system cron in ownCloud's Admin settings page (note that this was set by default for v5.0.11 install)
+Make sure to enable the system cron in ownCloud's Admin settings page
 
 ### Commit and deploy to OpenShift
 Note: Make sure git user.name and user.email have been set appropriately.
@@ -84,6 +86,12 @@ git push
 
 * Go to https://owncloud-$yourdomain.rhcloud.com
 * Use admin/OpenShiftAdmin as the default first-time credentials. **Change this ASAP (under "admin" drop-down menu, select Personal)**
+
+### Note about trusted_domains setting (introduced with ownCloud 6.0.x)
+
+* See http://forum.owncloud.org/viewtopic.php?f=17&t=20220
+* After logging in, being redirected to localhost.
+* Stop ownCloud app. Edit owncloud-config.php. Add domain to trusted_domains array. Save. Start ownCloud app.
 
 
 ## Other considerations
