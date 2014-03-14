@@ -62,9 +62,9 @@ __Note: For OpenShift PHP 5.4, php directory doesn't exist, so had to modify pre
 
 Some ownCloud apps such as News require background jobs to run regularly (this was the reason OpenShift's cron-1.4 cartridge was included above when creating the app)
 
-__**Note: Make cron script file executable**__
+__Note: Make cron script file executable**
 
-__**Note: For OpenShift PHP 5.4, php directory doesn't exist, so had to modify owncloud.sh to remove it from paths **__
+__Note: For OpenShift PHP 5.4, php directory doesn't exist, so had to modify owncloud.sh to remove it from paths__
 
 To run every 15 minutes add the following job script:
 
