@@ -72,7 +72,7 @@ http_dir /home/johndoe/mqtt/ws/http   # note that this folder needs to exist; ot
 </pre>
 
 ### Run
-* Note: before running, kill any processes using port 1883 or 9001  
+* Note: Before running, kill any processes using port 1883 or 9001.  
 
 src/mosquitto -v -c mosquitto_ws.conf
 
