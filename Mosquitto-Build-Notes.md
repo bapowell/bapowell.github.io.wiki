@@ -77,7 +77,7 @@ http_dir /home/johndoe/mqtt/ws/http   # note that this folder needs to exist; ot
 src/mosquitto -v -c mosquitto_ws.conf
 
 
-### Paho websockets javascript utility:
+### Paho websockets javascript utility
 * Copy the four files found here: http://git.eclipse.org/c/paho/org.eclipse.paho.mqtt.javascript.git/tree/utility into /home/johndoe/mqtt/ws/http
 * Copy the http://git.eclipse.org/c/paho/org.eclipse.paho.mqtt.javascript.git/tree/src/mqttws31.js file into that same folder.
 * Edit index.html, removing the "../src/" path prefix in the \<script> tag for including mqttws31.js.
