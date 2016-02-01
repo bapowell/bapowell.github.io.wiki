@@ -1,0 +1,84 @@
+# Build Mosquitto (with websockets) on Linux
+Tested with RHEL-7, Ubuntu-14.04LTS, and Raspian-Jessie on RasPi2.  
+Ref: http://stackoverflow.com/questions/34542905/unknown-configuration-variable-protocol-error-mosquitto/34564893#34564893  
+Ref: http://blog.thingstud.io/recipes/how-to-make-your-raspberry-pi-the-ultimate-iot-hub/
+
+## Install prerequisite packages
+RHEL:   sudo yum install c-ares-devel libuuid-devel openssl-devel -y  
+Ubuntu: sudo apt-get install git cmake libc-ares-dev uuid-dev libssl-dev zlib1g-dev  
+RasPi:  sudo apt-get install git cmake libc-ares-dev uuid-dev libssl-dev daemon
+
+## Build libwebsocket
+
+### Download libwebsocket source
+wget http://git.libwebsockets.org/cgi-bin/cgit/libwebsockets/snapshot/libwebsockets-1.6.2.tar.gz  
+(also tested with http://git.libwebsockets.org/cgi-bin/cgit/libwebsockets/snapshot/libwebsockets-1.6.0-chrome48-firefox42.tar.gz)  
+tar xzvf libwebsockets-1.6.2.tar.gz  
+cd libwebsockets-1.6.2  
+
+### Run cmake (note the "..")
+mkdir build  
+cd build  
+
+RHEL:   cmake .. -DLIB_SUFFIX=64  
+Ubuntu: cmake .. -DLIB_SUFFIX=64  
+RasPi:  cmake ..  
+  
+### Compile and install libwebsocket
+sudo make install  
+  
+RHEL:   sudo ln -s /usr/local/lib64/libwebsockets.so.6 /lib64/libwebsockets.so.6  
+Ubuntu: sudo ln -s /usr/local/lib64/libwebsockets.so.6 /lib/libwebsockets.so.6  
+RasPi:  sudo ldconfig   #rebuild the library cache  
+  
+cd ../..  
+  
+## Build Mosquitto
+
+### Download mosquitto 1.4.7 source
+wget http://mosquitto.org/files/source/mosquitto-1.4.7.tar.gz  
+tar xzvf mosquitto-1.4.7.tar.gz  
+cd mosquitto-1.4.7  
+
+### Edit config.mk
+* To enable websockets, modify WITH_WEBSOCKETS:=yes
+* If don't want to install dependencies, modify WITH_TLS:=no, WITH_TLS_PSK:=no, WITH_UUID:=no, WITH_SRV:=no
+
+### Compile mosquitto
+* Note: Compiled mosquitto executable will be located in the src subdirectory.  
+
+make
+
+### Install (if desired)
+sudo make install
+
+### Add mosquitto user (if desired)
+groupadd mosquitto  
+useradd -s /sbin/nologin mosquitto -g mosquitto -d /var/lib/mosquitto  
+
+
+## Test
+
+
+### Edit mosquitto_ws.conf
+<pre>
+listener 1883
+protocol mqtt
+
+listener 9001
+protocol websockets
+http_dir /home/johndoe/mqtt/ws/http   # note that this folder needs to exist; otherwise mosquitto will choke upon startup
+</pre>
+
+### Run
+* Note: before running, kill any processes using port 1883 or 9001  
+
+src/mosquitto -v -c mosquitto_ws.conf
+
+
+### Paho websockets javascript utility:
+* Copy the four files found here: http://git.eclipse.org/c/paho/org.eclipse.paho.mqtt.javascript.git/tree/utility into /home/johndoe/mqtt/ws/http
+* Copy the http://git.eclipse.org/c/paho/org.eclipse.paho.mqtt.javascript.git/tree/src/mqttws31.js file into that same folder.
+* Edit index.html, removing the "../src/" path prefix in the \<script> tag for including mqttws31.js.
+* After starting mosquitto (specifying conf file shown above), open browser and navigate to http://mosquitto-host:9001/
+
