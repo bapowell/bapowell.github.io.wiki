@@ -61,7 +61,7 @@ useradd -s /sbin/nologin mosquitto -g mosquitto -d /var/lib/mosquitto
 ## Test
 
 
-### Edit mosquitto_ws.conf
+### Create mosquitto_ws.conf
 <pre>
 listener 1883
 protocol mqtt
