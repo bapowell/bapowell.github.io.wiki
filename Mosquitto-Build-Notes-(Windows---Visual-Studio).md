@@ -82,9 +82,12 @@
 
 ## Test
 
-### Copy the following to C:\Temp\mosquitto-1.4.7\build\src\Release :
-* C:\temp\OpenSSL-Win32\bin\libeay32.dll
-* C:\temp\OpenSSL-Win32\bin\ssleay32.dll
-* C:\temp\libwebsockets-1.6.2\build\bin\Release\websockets.dll
+### Before running:
+* Copy the following dll files to C:\Temp\mosquitto-1.4.7\build\src\Release :
+  * C:\temp\OpenSSL-Win32\bin\libeay32.dll
+  * C:\temp\OpenSSL-Win32\bin\ssleay32.dll
+  * C:\temp\libwebsockets-1.6.2\build\bin\Release\websockets.dll
 
-### C:\Temp\mosquitto-1.4.7\build\src\Release\mosquitto.exe -v -c {config file}
+### Run
+
+\Temp\mosquitto-1.4.7\build\src\Release\mosquitto.exe -v -c {config file}
