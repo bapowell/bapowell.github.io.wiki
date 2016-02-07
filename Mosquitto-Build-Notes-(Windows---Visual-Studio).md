@@ -38,35 +38,49 @@
 
 ### Open and build solution in Visual Studio.
 * C:\Temp\libwebsockets-1.6.2\build\libwebsockets.sln
-* Before building, in Visual Studio menu bar I selected "Release" and "Win32".
-
+* Before building, in Visual Studio menu bar select "Release" and "Win32".  
+* Build
   
 ## Build Mosquitto
 
-### Download mosquitto 1.4.7 source
-wget http://mosquitto.org/files/source/mosquitto-1.4.7.tar.gz  
-tar xzvf mosquitto-1.4.7.tar.gz  
-cd mosquitto-1.4.7  
+### Download and extract the Mosquitto source code.
+* http://mosquitto.org/files/source/mosquitto-1.4.7.tar.gz
+* Extracted to c:\temp\mosquitto-1.4.7\
+	
+### Create folder for the build
+* C:\Temp\mosquitto-1.4.7\build\
 
-### Edit config.mk
-* To enable websockets, modify WITH_WEBSOCKETS:=yes
-* If don't want to install dependencies, modify WITH_TLS:=no, WITH_TLS_PSK:=no, WITH_UUID:=no, WITH_SRV:=no
+### Use cmake (or cmake-gui) to generate the Visual Studio project solution.
+* Should be generated to c:\temp\mosquitto-1.4.7\build\ 
+* See this link to find out the version number corresponding to your Visual Studio edition: http://superuser.com/a/194065
+  * Generator for Visual Studio Express 2015 is "Visual Studio 14 2015".
+* After Configure step, errors indicated couldn't find OpenSSL-related items:
+  * Added OPENSSL_ROOT_DIR, pointed to c:\temp\OpenSSL-Win32\
+* After Generate again, error indicated c-ares library not found.
+  * Unchecked the WITH_SRV option, and generated again.
+* Checked the WITH_WEBSOCKETS option.
+* Changed CMAKE_INSTALL_PREFIX to c:\temp\mosquitto (although not sure this really mattered).
+* Generated again.
 
-### Compile mosquitto
-* If encounter problems running make, and need to re-do some steps, run "make clean" before running make again.  
+### Open and build solution in Visual Studio.
+* C:\Temp\mosquitto-1.4.7\build\mosquitto.sln  
 
-make  
+* Include directory paths for libwebsockets:
+  * Right-click "mosquitto" project in Solution Explorer --> Properties --> VC++ Directories --> ...
+    * Include Directories --> (add paths) ... :
+      * C:\Temp\libwebsockets-1.6.2\libwebsockets-1.6.2\lib   (for libwebsockets.h)
+      * C:\Temp\libwebsockets-1.6.2\build   (for lws_config.h)
+    * Library Directories --> (add paths) ... :
+      * C:\Temp\libwebsockets-1.6.2\build\lib\Release   (for websockets.lib)
+* Before building, in Visual Studio menu bar select "Release" and "Win32".
+* Build.
+* Correcting build errors:
+  * In C:\Temp\mosquitto-1.4.7\config.h, had to remove line 15: "#define snprintf sprintf_s" 
+  * In C:\pthreads\Pre-built.2\include\pthread.h, commented out the struct timespec, lines 320-323.  
 
-* Compiled mosquitto and mosquitto_passwd executables will be located in the src subdirectory.  
-* Compiled mosquitto_pub and mosquitto_sub executables will be located in the client subdirectory.  
-* Compiled libmosquitto.* will be located in the lib subdirectory.  
-
-### Install (if desired)
-sudo make install
-
-### Add mosquitto user (if desired)
-groupadd mosquitto  
-useradd -s /sbin/nologin mosquitto -g mosquitto -d /var/lib/mosquitto  
+* Executables are in:
+  * C:\Temp\mosquitto-1.4.7\build\src\Release   (mosquitto.exe, mosquitto_passwd.exe)
+  * C:\Temp\mosquitto-1.4.7\build\client\Release   (mosquitto_pub.exe, mosquitto_sub.exe)
 
 
 ## Test
