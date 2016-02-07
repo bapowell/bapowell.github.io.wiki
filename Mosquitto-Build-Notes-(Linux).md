@@ -63,8 +63,53 @@ sudo make install
   * /usr/local/bin/mosquitto_passwd
 
 ### Add mosquitto user (if desired)
-groupadd mosquitto  
-useradd -s /sbin/nologin mosquitto -g mosquitto -d /var/lib/mosquitto  
+sudo groupadd mosquitto  
+sudo useradd -s /sbin/nologin mosquitto -g mosquitto -d /var/lib/mosquitto  
+
+### Create service (if desired)
+  Note: This will add autostart capability, using SystemD.  
+* Install mosquitto ("sudo make install"; see above).
+* Add mosquitto user (see above).
+* Create /etc/systemd/system/mosquitto.service file:
+<pre>
+[Unit]
+Description=Mosquitto MQTT v3.1/v3.1.1 server
+Wants=network.target
+Documentation=http://http://mosquitto.org/documentation/
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf
+Restart=on-failure
+SyslogIdentifier=Mosquitto
+
+[Install]
+WantedBy=multi-user.target
+
+
+
+</pre>
+sudo vi /etc/systemd/system/mosquitto.service
+sudo systemctl daemon-reload 
+sudo systemctl enable mosquitto.service 
+sudo systemctl start mosquitto.service 
+sudo touch /etc/mosquitto/mosquitto.conf
+
+To then enable Node-RED to run automatically at every boot and upon crashes
+
+sudo systemctl enable nodered.service
+
+It can be disabled by
+
+sudo systemctl disable nodered.service
+
+Systemd uses the /var/log/system.log for logging. To filter the log use
+
+sudo journalctl -f -u nodered -o cat
+
+
+ tail -20f /var/log/syslog 
+
 
 
 ## Test
