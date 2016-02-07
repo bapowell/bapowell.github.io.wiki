@@ -57,6 +57,11 @@ make
 ### Install (if desired)
 sudo make install
 
+* Will install the following:
+  * /usr/local/sbin/mosquitto
+  * /usr/local/include/mosquitto_plugin.h
+  * /usr/local/bin/mosquitto_passwd
+
 ### Add mosquitto user (if desired)
 groupadd mosquitto  
 useradd -s /sbin/nologin mosquitto -g mosquitto -d /var/lib/mosquitto  
