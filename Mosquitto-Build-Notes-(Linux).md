@@ -82,8 +82,8 @@ src/mosquitto -v -c mosquitto_ws.conf
 
 * To use mosquitto_sub/pub clients, in separate terminal session (and from the folder where you built mosquitto):  
 
-LD_LIBRARY_PATH=./lib/ client/mosquitto_sub -v -t test  
-LD_LIBRARY_PATH=./lib/ client/mosquitto_pub -t test -m "hello"
+  LD_LIBRARY_PATH=./lib/ client/mosquitto_sub -v -t test  
+  LD_LIBRARY_PATH=./lib/ client/mosquitto_pub -t test -m "hello"
 
 ### Paho websockets javascript utility
 * Copy the four files found here: http://git.eclipse.org/c/paho/org.eclipse.paho.mqtt.javascript.git/plain/utility into /home/johndoe/mqtt/ws/http
