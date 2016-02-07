@@ -39,7 +39,7 @@
 ### Open and build solution in Visual Studio.
 * C:\Temp\libwebsockets-1.6.2\build\libwebsockets.sln
 * Before building, in Visual Studio menu bar select "Release" and "Win32".  
-* Build
+* Build.
   
 ## Build Mosquitto
 
@@ -63,8 +63,7 @@
 * Generated again.
 
 ### Open and build solution in Visual Studio.
-* C:\Temp\mosquitto-1.4.7\build\mosquitto.sln  
-
+* C:\Temp\mosquitto-1.4.7\build\mosquitto.sln
 * Include directory paths for libwebsockets:
   * Right-click "mosquitto" project in Solution Explorer --> Properties --> VC++ Directories --> ...
     * Include Directories --> (add paths) ... :
@@ -76,12 +75,10 @@
 * Build.
 * Correcting build errors:
   * In C:\Temp\mosquitto-1.4.7\config.h, had to remove line 15: "#define snprintf sprintf_s" 
-  * In C:\pthreads\Pre-built.2\include\pthread.h, commented out the struct timespec, lines 320-323.  
-
+  * In C:\pthreads\Pre-built.2\include\pthread.h, commented out the struct timespec, lines 320-323.
 * Executables are in:
   * C:\Temp\mosquitto-1.4.7\build\src\Release   (mosquitto.exe, mosquitto_passwd.exe)
   * C:\Temp\mosquitto-1.4.7\build\client\Release   (mosquitto_pub.exe, mosquitto_sub.exe)
-
 
 ## Test
 
