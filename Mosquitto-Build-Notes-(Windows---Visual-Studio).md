@@ -65,7 +65,7 @@
 ### Open and build solution in Visual Studio.
 * C:\Temp\mosquitto-1.4.7\build\mosquitto.sln
 * Include directory paths for libwebsockets:
-  * Right-click "mosquitto" project in Solution Explorer --> Properties --> VC++ Directories --> ...
+  * Right-click "mosquitto" project in Solution Explorer --> Properties --> VC++ Directories -->
     * Include Directories --> (add paths) ... :
       * C:\Temp\libwebsockets-1.6.2\libwebsockets-1.6.2\lib   (for libwebsockets.h)
       * C:\Temp\libwebsockets-1.6.2\build   (for lws_config.h)
