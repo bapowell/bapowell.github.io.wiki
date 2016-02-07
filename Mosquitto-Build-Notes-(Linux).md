@@ -1,5 +1,5 @@
 # Build Mosquitto (with websockets) on Linux
-* Tested with RHEL-7, Ubuntu-14.04LTS, and Raspbian-Jessie on RasPi2.  
+* Tested with RHEL-7, Ubuntu-14.04LTS, and Raspbian-Jessie on Raspberry Pi 2.  
 * References:
   * http://stackoverflow.com/questions/34542905/unknown-configuration-variable-protocol-error-mosquitto/34564893#34564893  
   * http://blog.thingstud.io/recipes/how-to-make-your-raspberry-pi-the-ultimate-iot-hub/
