@@ -83,6 +83,7 @@ Group=mosquitto
 ExecStart=/usr/local/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf
 Restart=on-failure
 SyslogIdentifier=Mosquitto
+
 [Install]
 WantedBy=multi-user.target
 </pre>
