@@ -76,7 +76,7 @@ sudo useradd -s /sbin/nologin mosquitto -g mosquitto -d /var/lib/mosquitto
     Description=Mosquitto MQTT v3.1/v3.1.1 server
     Wants=network.target
     Documentation=http://mosquitto.org/documentation
-    
+      
     [Service]
     Type=simple
     User=mosquitto
@@ -84,7 +84,7 @@ sudo useradd -s /sbin/nologin mosquitto -g mosquitto -d /var/lib/mosquitto
     ExecStart=/usr/local/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf
     Restart=on-failure
     SyslogIdentifier=Mosquitto
-    
+      
     [Install]
     WantedBy=multi-user.target
 
