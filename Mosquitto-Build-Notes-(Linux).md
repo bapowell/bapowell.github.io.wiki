@@ -72,21 +72,23 @@ sudo useradd -s /sbin/nologin mosquitto -g mosquitto -d /var/lib/mosquitto
 * Add mosquitto user (see above).
 * Create /etc/systemd/system/mosquitto.service file:
 
-```[Unit]
+```
+[Unit]
 Description=Mosquitto MQTT v3.1/v3.1.1 server
 Wants=network.target
-Documentation=http://mosquitto.org/documentation
+Documentation=http://mosquitto.org/documentation/
+
+[Service]
+Type=simple
+User=mosquitto
+Group=mosquitto
+ExecStart=/usr/local/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf
+Restart=on-failure
+SyslogIdentifier=Mosquitto
+
+[Install]
+WantedBy=multi-user.target
 ```      
-    [Service]
-    Type=simple
-    User=mosquitto
-    Group=mosquitto
-    ExecStart=/usr/local/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf
-    Restart=on-failure
-    SyslogIdentifier=Mosquitto
-      
-    [Install]
-    WantedBy=multi-user.target
 
 * Create /etc/mosquitto/mosquitto.conf
   * Example content is shown below under the Test section.
@@ -106,14 +108,14 @@ Documentation=http://mosquitto.org/documentation
 ## Test
 
 ### Create mosquitto_ws.conf
-<pre>
+```
 listener 1883
 protocol mqtt
 
 listener 9001
 protocol websockets
 http_dir /home/johndoe/mqtt/ws/http   # note that this folder needs to exist; otherwise mosquitto will choke upon startup
-</pre>
+```
 
 ### Run
 * Before running, kill any processes using port 1883 or 9001.  
@@ -136,4 +138,3 @@ http_dir /home/johndoe/mqtt/ws/http   # note that this folder needs to exist; ot
 * Copy the http://git.eclipse.org/c/paho/org.eclipse.paho.mqtt.javascript.git/plain/src/mqttws31.js file into that same folder.
 * Edit index.html, removing the "../src/" path prefix in the \<script> tag for including mqttws31.js.
 * After starting mosquitto (specifying conf file shown above), open browser and navigate to http://mosquitto-host:9001/
-
