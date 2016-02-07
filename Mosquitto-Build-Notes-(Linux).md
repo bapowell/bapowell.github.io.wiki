@@ -11,7 +11,7 @@ RasPi:  sudo apt-get install git cmake libc-ares-dev uuid-dev libssl-dev daemon
 
 ## Build libwebsockets
 
-### Download libwebsocket source
+### Download libwebsockets source
 wget http://git.libwebsockets.org/cgi-bin/cgit/libwebsockets/snapshot/libwebsockets-1.6.2.tar.gz  
 (also tested with http://git.libwebsockets.org/cgi-bin/cgit/libwebsockets/snapshot/libwebsockets-1.6.0-chrome48-firefox42.tar.gz)  
 tar xzvf libwebsockets-1.6.2.tar.gz  
@@ -25,7 +25,7 @@ RHEL:   cmake .. -DLIB_SUFFIX=64
 Ubuntu: cmake .. -DLIB_SUFFIX=64  
 RasPi:  cmake ..  
   
-### Compile and install libwebsocket
+### Compile and install libwebsockets
 sudo make install  
   
 RHEL:   sudo ln -s /usr/local/lib64/libwebsockets.so.6 /lib64/libwebsockets.so.6  
