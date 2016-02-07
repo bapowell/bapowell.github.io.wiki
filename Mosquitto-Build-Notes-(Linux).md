@@ -67,7 +67,7 @@ sudo groupadd mosquitto
 sudo useradd -s /sbin/nologin mosquitto -g mosquitto -d /var/lib/mosquitto  
 
 ### Create service (if desired)
-  Note: This will add autostart capability, using SystemD.  
+* Note: This will add autostart capability, using SystemD.  
 * Install mosquitto ("sudo make install"; see above).
 * Add mosquitto user (see above).
 * Create /etc/systemd/system/mosquitto.service file:
@@ -75,7 +75,7 @@ sudo useradd -s /sbin/nologin mosquitto -g mosquitto -d /var/lib/mosquitto
 [Unit]
 Description=Mosquitto MQTT v3.1/v3.1.1 server
 Wants=network.target
-Documentation=http://http://mosquitto.org/documentation/
+Documentation=http://mosquitto.org/documentation/
 
 [Service]
 Type=simple
@@ -87,35 +87,24 @@ SyslogIdentifier=Mosquitto
 
 [Install]
 WantedBy=multi-user.target
-
-
-
 </pre>
-sudo vi /etc/systemd/system/mosquitto.service
-sudo systemctl daemon-reload 
-sudo systemctl enable mosquitto.service 
-sudo systemctl start mosquitto.service 
-sudo touch /etc/mosquitto/mosquitto.conf
 
-To then enable Node-RED to run automatically at every boot and upon crashes
-
-sudo systemctl enable nodered.service
-
-It can be disabled by
-
-sudo systemctl disable nodered.service
-
-Systemd uses the /var/log/system.log for logging. To filter the log use
-
-sudo journalctl -f -u nodered -o cat
-
-
- tail -20f /var/log/syslog 
-
-
+* Create /etc/mosquitto/mosquitto.conf
+  * Example content is shown below under the Test section.
+* sudo systemctl daemon-reload
+* Starting the service:
+  * sudo systemctl start mosquitto.service
+* Stopping the service:
+  * sudo systemctl stop mosquitto.service
+* To enable Mosquitto to run automatically at boot and upon crashes:
+  * sudo systemctl enable mosquitto.service 
+* To disable:
+  * sudo systemctl disable mosquitto.service
+* For logging, SystemD uses /var/log/system.log. To filter the log use:
+  * sudo journalctl -f -u nodered -o cat
+* Ref: http://www.dynacont.net/documentation/linux/Useful_SystemD_commands
 
 ## Test
-
 
 ### Create mosquitto_ws.conf
 <pre>
