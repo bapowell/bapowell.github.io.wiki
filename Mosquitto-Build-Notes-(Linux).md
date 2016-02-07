@@ -79,6 +79,8 @@ Documentation=http://http://mosquitto.org/documentation/
 
 [Service]
 Type=simple
+User=mosquitto
+Group=mosquitto
 ExecStart=/usr/local/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf
 Restart=on-failure
 SyslogIdentifier=Mosquitto
