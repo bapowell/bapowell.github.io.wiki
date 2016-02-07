@@ -71,22 +71,22 @@ sudo useradd -s /sbin/nologin mosquitto -g mosquitto -d /var/lib/mosquitto
 * Install mosquitto ("sudo make install"; see above).
 * Add mosquitto user (see above).
 * Create /etc/systemd/system/mosquitto.service file:
-<pre>
-[Unit]
-Description=Mosquitto MQTT v3.1/v3.1.1 server
-Wants=network.target
-Documentation=http://mosquitto.org/documentation
-[Service]
-Type=simple
-User=mosquitto
-Group=mosquitto
-ExecStart=/usr/local/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf
-Restart=on-failure
-SyslogIdentifier=Mosquitto
-  
-&#91;Install]
-WantedBy=multi-user.target
-</pre>
+
+    [Unit]
+    Description=Mosquitto MQTT v3.1/v3.1.1 server
+    Wants=network.target
+    Documentation=http://mosquitto.org/documentation
+    
+    [Service]
+    Type=simple
+    User=mosquitto
+    Group=mosquitto
+    ExecStart=/usr/local/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf
+    Restart=on-failure
+    SyslogIdentifier=Mosquitto
+    
+    [Install]
+    WantedBy=multi-user.target
 
 * Create /etc/mosquitto/mosquitto.conf
   * Example content is shown below under the Test section.
