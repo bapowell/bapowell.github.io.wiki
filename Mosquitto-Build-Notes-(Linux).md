@@ -77,7 +77,7 @@ Description=Mosquitto MQTT v3.1/v3.1.1 server
 Wants=network.target
 Documentation=http://mosquitto.org/documentation  
 
-[Service]
+Service]
 Type=simple
 User=mosquitto
 Group=mosquitto
@@ -119,9 +119,13 @@ http_dir /home/johndoe/mqtt/ws/http   # note that this folder needs to exist; ot
 ### Run
 * Before running, kill any processes using port 1883 or 9001.  
 
-src/mosquitto -v -c mosquitto_ws.conf  
+* If installed ("sudo make install"; see above):
+  src/mosquitto -v -c mosquitto_ws.conf  
 
-* To use mosquitto_sub/pub clients, in separate terminal session (and from the folder where you built mosquitto):  
+* If not installed, then from the folder where you built mosquitto:
+  src/mosquitto -v -c mosquitto_ws.conf  
+
+* To use mosquitto_sub/pub clients, in separate terminal session, and from the folder where you built mosquitto:
 
   LD_LIBRARY_PATH=./lib/ client/mosquitto_sub -v -t test  
   LD_LIBRARY_PATH=./lib/ client/mosquitto_pub -t test -m "hello"
