@@ -9,7 +9,7 @@ RHEL:   sudo yum install c-ares-devel libuuid-devel openssl-devel -y
 Ubuntu: sudo apt-get install git cmake libc-ares-dev uuid-dev libssl-dev zlib1g-dev  
 RasPi:  sudo apt-get install git cmake libc-ares-dev uuid-dev libssl-dev daemon
 
-## Build libwebsocket
+## Build libwebsockets
 
 ### Download libwebsocket source
 wget http://git.libwebsockets.org/cgi-bin/cgit/libwebsockets/snapshot/libwebsockets-1.6.2.tar.gz  
