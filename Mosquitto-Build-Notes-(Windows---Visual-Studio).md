@@ -82,30 +82,9 @@
 
 ## Test
 
+### Copy the following to C:\Temp\mosquitto-1.4.7\build\src\Release :
+* C:\temp\OpenSSL-Win32\bin\libeay32.dll
+* C:\temp\OpenSSL-Win32\bin\ssleay32.dll
+* C:\temp\libwebsockets-1.6.2\build\bin\Release\websockets.dll
 
-### Create mosquitto_ws.conf
-<pre>
-listener 1883
-protocol mqtt
-
-listener 9001
-protocol websockets
-http_dir /home/johndoe/mqtt/ws/http   # note that this folder needs to exist; otherwise mosquitto will choke upon startup
-</pre>
-
-### Run
-* Before running, kill any processes using port 1883 or 9001.  
-
-src/mosquitto -v -c mosquitto_ws.conf  
-
-* To use mosquitto_sub/pub clients, in separate terminal session (and from the folder where you built mosquitto):  
-
-  LD_LIBRARY_PATH=./lib/ client/mosquitto_sub -v -t test  
-  LD_LIBRARY_PATH=./lib/ client/mosquitto_pub -t test -m "hello"
-
-### Paho websockets javascript utility
-* Copy the four files found here: http://git.eclipse.org/c/paho/org.eclipse.paho.mqtt.javascript.git/plain/utility into /home/johndoe/mqtt/ws/http
-* Copy the http://git.eclipse.org/c/paho/org.eclipse.paho.mqtt.javascript.git/plain/src/mqttws31.js file into that same folder.
-* Edit index.html, removing the "../src/" path prefix in the \<script> tag for including mqttws31.js.
-* After starting mosquitto (specifying conf file shown above), open browser and navigate to http://mosquitto-host:9001/
-
+### C:\Temp\mosquitto-1.4.7\build\src\Release\mosquitto.exe -v -c {config file}
