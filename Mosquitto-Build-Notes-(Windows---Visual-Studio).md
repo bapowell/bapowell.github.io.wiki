@@ -17,30 +17,28 @@
 * ftp://sourceware.org/pub/pthreads-win32/pthreads-w32-2-9-1-release.zip
 * Unzip to c:\pthreads\   (cmake/make won't find it otherwise)
 
-## Build libwebsocket
+## Build libwebsockets
 
-### Download libwebsocket source
-wget http://git.libwebsockets.org/cgi-bin/cgit/libwebsockets/snapshot/libwebsockets-1.6.2.tar.gz  
-(also tested with http://git.libwebsockets.org/cgi-bin/cgit/libwebsockets/snapshot/libwebsockets-1.6.0-chrome48-firefox42.tar.gz)  
-tar xzvf libwebsockets-1.6.2.tar.gz  
-cd libwebsockets-1.6.2  
+### Download and extract the libwebsockets source code.
+* http://git.libwebsockets.org/cgi-bin/cgit/libwebsockets/snapshot/libwebsockets-1.6.2.tar.gz
+* Build notes at https://github.com/warmcat/libwebsockets/blob/master/README.build.md
+* Extracted to c:\temp\libwebsockets-1.6.2
 
-### Run cmake (note the "..")
-mkdir build  
-cd build  
+### Create folder for the build.
+* c:\temp\libwebsockets-1.6.2\build\
 
-RHEL:   cmake .. -DLIB_SUFFIX=64  
-Ubuntu: cmake .. -DLIB_SUFFIX=64  
-RasPi:  cmake ..  
-  
-### Compile and install libwebsocket
-sudo make install  
-  
-RHEL:   sudo ln -s /usr/local/lib64/libwebsockets.so.6 /lib64/libwebsockets.so.6  
-Ubuntu: sudo ln -s /usr/local/lib64/libwebsockets.so.6 /lib/libwebsockets.so.6  
-RasPi:  sudo ldconfig   #rebuild the library cache  
-  
-cd ../..  
+### Use cmake (or cmake-gui) to generate the Visual Studio project solution, which should be generated to c:\temp\libwebsockets-1.6.2\build\ 
+* See this link to find out the version number corresponding to your Visual Studio edition: http://superuser.com/a/194065
+* * Generator for Visual Studio Express 2015 is "Visual Studio 14 2015".
+* After Configure step, errors indicated couldn't find OpenSSL-related items:
+* * Added OPENSSL_ROOT_DIR, pointed to c:\temp\OpenSSL-Win32\
+* Changed CMAKE_INSTALL_PREFIX to c:\temp\libwebsockets (although not sure this really mattered)
+* Generated again.
+
+### Open and build solution in Visual Studio.
+* C:\Temp\libwebsockets-1.6.2\build\libwebsockets.sln
+* Before building, in Visual Studio menu bar I selected "Release" and "Win32".
+
   
 ## Build Mosquitto
 
