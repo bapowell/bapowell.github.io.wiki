@@ -27,7 +27,8 @@
 ### Create folder for the build.
 * c:\temp\libwebsockets-1.6.2\build\
 
-### Use cmake (or cmake-gui) to generate the Visual Studio project solution, which should be generated to c:\temp\libwebsockets-1.6.2\build\ 
+### Use cmake (or cmake-gui) to generate the Visual Studio project solution.
+* Should be generated to c:\temp\libwebsockets-1.6.2\build\ 
 * See this link to find out the version number corresponding to your Visual Studio edition: http://superuser.com/a/194065
 * * Generator for Visual Studio Express 2015 is "Visual Studio 14 2015".
 * After Configure step, errors indicated couldn't find OpenSSL-related items:
