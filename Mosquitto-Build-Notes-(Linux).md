@@ -92,7 +92,7 @@ WantedBy=multi-user.target
 
 * Create /etc/mosquitto/mosquitto.conf
   * Example content is shown below under the Test section.
-* sudo systemctl daemon-reload
+sudo systemctl daemon-reload
 * Starting the service:
   * sudo systemctl start mosquitto.service
 * Stopping the service:
