@@ -46,9 +46,13 @@ cd mosquitto-1.4.7
 * If don't want to install dependencies, modify WITH_TLS:=no, WITH_TLS_PSK:=no, WITH_UUID:=no, WITH_SRV:=no
 
 ### Compile mosquitto
-* Note: Compiled mosquitto executable will be located in the src subdirectory.  
+* If encounter problems running make, and need to re-do some steps, run "make clean" before running make again.  
 
-make
+make  
+
+* Compiled mosquitto and mosquitto_passwd executables will be located in the src subdirectory.  
+* Compiled mosquitto_pub and mosquitto_sub executables will be located in the client subdirectory.  
+* Compiled libmosquitto.* will be located in the lib subdirectory.  
 
 ### Install (if desired)
 sudo make install
@@ -72,14 +76,18 @@ http_dir /home/johndoe/mqtt/ws/http   # note that this folder needs to exist; ot
 </pre>
 
 ### Run
-* Note: Before running, kill any processes using port 1883 or 9001.  
+* Before running, kill any processes using port 1883 or 9001.  
 
-src/mosquitto -v -c mosquitto_ws.conf
+src/mosquitto -v -c mosquitto_ws.conf  
 
+* To use mosquitto_sub/pub clients, in separate terminal session (and from the folder where you built mosquitto):  
+
+LD_LIBRARY_PATH=./lib/ client/mosquitto_sub -v -t test  
+LD_LIBRARY_PATH=./lib/ client/mosquitto_pub -t test -m "hello"
 
 ### Paho websockets javascript utility
-* Copy the four files found here: http://git.eclipse.org/c/paho/org.eclipse.paho.mqtt.javascript.git/tree/utility into /home/johndoe/mqtt/ws/http
-* Copy the http://git.eclipse.org/c/paho/org.eclipse.paho.mqtt.javascript.git/tree/src/mqttws31.js file into that same folder.
+* Copy the four files found here: http://git.eclipse.org/c/paho/org.eclipse.paho.mqtt.javascript.git/plain/utility into /home/johndoe/mqtt/ws/http
+* Copy the http://git.eclipse.org/c/paho/org.eclipse.paho.mqtt.javascript.git/plain/src/mqttws31.js file into that same folder.
 * Edit index.html, removing the "../src/" path prefix in the \<script> tag for including mqttws31.js.
 * After starting mosquitto (specifying conf file shown above), open browser and navigate to http://mosquitto-host:9001/
 
