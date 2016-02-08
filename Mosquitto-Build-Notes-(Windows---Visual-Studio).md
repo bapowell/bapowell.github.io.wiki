@@ -5,7 +5,7 @@
 ### Download and install Visual Studio Express 2015 for Windows Desktop.
 * Note: This took several hours to install.
 
-### Download and unzip cmake (v3.4.3-win32-x86).
+### Download and unzip cmake.
 * https://cmake.org/files/v3.4/cmake-3.4.3-win32-x86.zip
 
 ### Download and install Win32 OpenSSL.
