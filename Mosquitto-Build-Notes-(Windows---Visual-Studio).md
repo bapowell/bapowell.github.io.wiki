@@ -90,4 +90,4 @@
 
 ### Run
 
-\Temp\mosquitto-1.4.7\build\src\Release\mosquitto.exe -v -c {config file}
+C:\Temp\mosquitto-1.4.7\build\src\Release\mosquitto.exe -v -c {config file}
