@@ -76,9 +76,10 @@
 * Correcting build errors:
   * In C:\Temp\mosquitto-1.4.7\config.h, had to remove line 15: "#define snprintf sprintf_s" 
   * In C:\pthreads\Pre-built.2\include\pthread.h, commented out the struct timespec, lines 320-323.
-* Executables are in:
+* Executables and libraries are in:
   * C:\Temp\mosquitto-1.4.7\build\src\Release   (mosquitto.exe, mosquitto_passwd.exe)
   * C:\Temp\mosquitto-1.4.7\build\client\Release   (mosquitto_pub.exe, mosquitto_sub.exe)
+  * C:\Temp\mosquitto-1.4.7\build\lib\Release   (mosquitto.dll, mosquitto.lib)
 
 ## Test
 
