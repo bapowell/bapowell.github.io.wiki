@@ -11,6 +11,7 @@
 ### Download and install Win32 OpenSSL.
 * https://slproweb.com/products/Win32OpenSSL.html
 * Tested with v1.0.2e Light.
+  * Note that you might actually need the full OpenSSL install to compile with TLS support.
 * Installed to c:\temp\OpenSSL-Win32\
 
 ### Download and unzip pthreads-win32.
