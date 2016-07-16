@@ -104,7 +104,7 @@ sudo systemctl daemon-reload
 * To disable:
   * sudo systemctl disable mosquitto.service
 * For logging, SystemD uses /var/log/system.log. To filter the log use:
-  * sudo journalctl -f -u nodered -o cat
+  * sudo journalctl -f -u mosquitto -o cat
 * Ref: http://www.dynacont.net/documentation/linux/Useful_SystemD_commands
 
 ## Test
@@ -136,7 +136,7 @@ http_dir /home/johndoe/mqtt/ws/http   # note that this folder needs to exist; ot
   LD_LIBRARY_PATH=./lib/ client/mosquitto_pub -t test -m "hello"
 
 ### Paho websockets javascript utility
-* Copy the four files found here: http://git.eclipse.org/c/paho/org.eclipse.paho.mqtt.javascript.git/plain/utility into /home/johndoe/mqtt/ws/http
-* Copy the http://git.eclipse.org/c/paho/org.eclipse.paho.mqtt.javascript.git/plain/src/mqttws31.js file into that same folder.
+* Copy the four files found here: https://github.com/eclipse/paho.mqtt.javascript/tree/master/utility into /home/johndoe/mqtt/ws/http
+* Copy the https://github.com/eclipse/paho.mqtt.javascript/blob/master/src/mqttws31.js file into that same folder.
 * Edit index.html, removing the "../src/" path prefix in the \<script> tag for including mqttws31.js.
 * After starting mosquitto (specifying conf file shown above), open browser and navigate to http://mosquitto-host:9001/
