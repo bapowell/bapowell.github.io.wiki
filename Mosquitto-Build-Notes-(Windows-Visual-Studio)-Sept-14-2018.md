@@ -36,7 +36,7 @@
 * C:\Temp\mosquitto-1.5.1-src\build\
 
 ### Use cmake-gui to generate the Visual Studio project solution.
-* Should be generated to c:\Temp\mosquitto-1.5.1\build\ 
+* Should be generated to c:\Temp\mosquitto-1.5.1-src\build\ 
 * See this link to find out the version number corresponding to your Visual Studio edition: http://superuser.com/a/194065
   * Generator used: "Visual Studio 15 2017 Win64"   (note Win64)
 * After Configure step, errors indicated couldn't find OpenSSL-related items:
