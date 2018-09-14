@@ -68,7 +68,7 @@
 ## Test
 
 ### Before running:
-* Copy the following dll files to C:\Temp\mosquitto-1.5.1-src\build\src\Release (or C:\Temp\mosquitto-install) :
+* Copy the following dll files to C:\Temp\mosquitto-1.5.1-src\build\src\Release (and/or C:\Temp\mosquitto-install) :
   * C:\Temp\OpenSSL-Win64\bin\libcrypto-1_1-x64.dll
   * C:\Temp\OpenSSL-Win64\bin\libssl-1_1-x64.dll
   * C:\Temp\libwebsockets-x64-18706490\bin\Release\websockets.dll
