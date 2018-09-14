@@ -80,5 +80,7 @@
 ### Run
 
 C:\Temp\mosquitto-1.5.1-src\build\src\Release\mosquitto.exe  -v -c {config file}
+
 or
+
 C:\Temp\mosquitto-install\mosquitto.exe  -v -c {config file}
