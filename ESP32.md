@@ -1,7 +1,7 @@
 # Credits
 
 <https://www.rototron.info/raspberry-pi-esp32-micropython-tutorial>  
-<https://boneskull.com/micropython-on-esp32-part-1>
+<https://boneskull.com/micropython-on-esp32-part-1>  
 [LoBo's MicroPython for ESP32 with psRAM support](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo)
 
 
@@ -39,7 +39,7 @@ If get a "Permission denied" error on the port (e.g. /dev/ttyUSB0), then may nee
 $ ls -l /dev/ttyUSB0  
 For example, it might show /dev/ttyUSB0 assigned to the "dialout" group.  
 Show the groups your user belongs to:  
-$ groups  
+$ groups userName  
 If "dialout" isn't in the list, then add it:  
 $ sudo usermod -a -G dialout userName  
 Log out and log back in to see the new group added.
