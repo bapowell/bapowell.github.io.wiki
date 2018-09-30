@@ -42,4 +42,18 @@ Show the groups your user belongs to:
 $ groups userName  
 If "dialout" isn't in the list, then add it:  
 $ sudo usermod -a -G dialout userName  
-Log out and log back in to see the new group added.
+Log out and log back in (might actually need to reboot) to see the new group added.
+
+
+# Upload MicroPython firmware
+
+* First erase the flash:  
+$ esptool.py --chip esp32 --port /dev/ttyUSB0 erase_flash
+
+* Get the firmware from LoBo's [repo](https://github.com/loboris/MicroPython_ESP32_psRAM_LoBo/tree/master/MicroPython_BUILD/firmware).
+  * Extract the firmware zip file to a "firmware" folder, which will contain, among other files, the flash.sh utility as well as a subfolder with a MicroPython.bin file (and other bin files).
+  * Change your working directory to the folder with the MicroPython.bin file. The flash.sh script should be in its parent folder.
+
+* Flash the firmware, using the flash.sh utility:  
+$ ../flash.sh -p <comm_port> -b <baud_rate>  
+Note that the -p and -b options are optional. The default port is /dev/ttyUSB0. The default baud rate is 460800.
