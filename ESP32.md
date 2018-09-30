@@ -57,3 +57,17 @@ $ esptool.py --chip esp32 --port /dev/ttyUSB0 erase_flash
 * Flash the firmware, using the flash.sh utility:  
 $ ../flash.sh -p <comm_port> -b <baud_rate>  
 Note that the -p and -b options are optional. The default port is /dev/ttyUSB0. The default baud rate is 460800.
+  * Might need to hard reset the device after flashing.
+
+# Interact using rshell
+
+* Start rshell  
+$ rshell --port /dev/ttyUSB0
+
+* Show the connected boards  
+\> boards
+
+* Enter the python REPL  
+\> repl
+  * Once in the repl, type help() to show intro help for MicroPython.
+  * Exit the REPL with Ctrl-X
