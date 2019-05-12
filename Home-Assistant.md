@@ -9,16 +9,18 @@
 
 See: [[Mosquitto Installation (section: Debian stretch)|Mosquitto---Installation]]
 
-* Install mosquitto
-$ sudo apt-get install python3-venv
+## Other packages
+
+$ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
 
 
-# Installation - using the "alternative/manual install using venv (as another user)" method
+# Installation
 
-* Ensure venv is installed:  
-$ sudo apt-get install python3-venv
+## Method: "Alternative/manual install using venv (as another user)"
 
-* Create a python virtual env for esp32-related work:  
+See: <https://www.home-assistant.io/docs/installation/raspberry-pi/>
+
+* Create a python virtual env for Home Assistant:
 $ python3 -m venv pyvenv_esp32
 
 * Active the venv:  
@@ -33,4 +35,7 @@ $ python -m pip install esptool
 
 * Install [rshell](https://github.com/dhylands/rshell):  
 $ python -m pip install rshell
+
+
+$ python3 -m pip install homeassistant
 
