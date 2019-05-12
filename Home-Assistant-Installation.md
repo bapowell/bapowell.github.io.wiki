@@ -59,6 +59,7 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
 * $ source /srv/homeassistant/bin/activate
 * $ (homeassistant) hass
   * Note: When run the first time after installation it will complete the installation, automatically creating the .homeassistant configuration directory in the /home/homeassistant directory.
+* Open browser tab and go to http://ipaddress:8123.
 
 ### Updating
 
