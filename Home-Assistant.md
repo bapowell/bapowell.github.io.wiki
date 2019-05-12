@@ -7,6 +7,8 @@
 
 ## MQTT server (mosquitto)
 
+See: [[Link Text|Mosquitto Installation]]
+
 * Install mosquitto
 $ sudo apt-get install python3-venv
 
