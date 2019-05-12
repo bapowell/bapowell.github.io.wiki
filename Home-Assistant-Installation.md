@@ -1,4 +1,4 @@
-# Ref
+# References
 
 https://www.home-assistant.io/
 
@@ -52,3 +52,16 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
 
 * Install Home Assistant
   * $ (homeassistant) python3 -m pip install homeassistant
+
+### Starting
+
+* $ sudo -u homeassistant -H -s
+* $ source /srv/homeassistant/bin/activate
+* $ (homeassistant) hass
+  * Note: When run the first time after installation it will complete the installation, automatically creating the .homeassistant configuration directory in the /home/homeassistant directory.
+
+### Updating
+
+* $ sudo -u homeassistant -H -s
+* $ source /srv/homeassistant/bin/activate
+* $ (homeassistant) python3 -m pip install --upgrade homeassistant
