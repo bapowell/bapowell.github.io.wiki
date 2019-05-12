@@ -7,7 +7,7 @@ https://www.home-assistant.io/
 
 ## MQTT server (mosquitto)
 
-See: [[Mosquitto Installation (section: Debian stretch)|Mosquitto---Installation]]
+See: [[Mosquitto Installation (section: Debian stretch)|Mosquitto-Installation]]
 
 ## Other packages
 
