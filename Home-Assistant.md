@@ -5,6 +5,8 @@
 
 # Prerequisites (Debian stretch)
 
+## MQTT server (mosquitto)
+
 * Install mosquitto
 $ sudo apt-get install python3-venv
 
