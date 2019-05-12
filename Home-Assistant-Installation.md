@@ -1,6 +1,6 @@
 # Ref
 
-<https://www.home-assistant.io/>
+https://www.home-assistant.io/
 
 
 # Prerequisites (Debian stretch)
@@ -18,26 +18,37 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
 
 ## Method: "Alternative/manual install using venv (as another user)"
 
-See: <https://www.home-assistant.io/docs/installation/raspberry-pi/>
+* See: https://www.home-assistant.io/docs/installation/raspberry-pi/
 
-* Create a python virtual env for Home Assistant:
-  $ python3 -m venv pyvenv_esp32
+* Add a "homeassistant" user account (used only for running Home Assistant):
+  * $ sudo useradd -rm homeassistant -G dialout,gpio
+  * Notes:
+    * -r : create a system account
+    * -m : create home directory for the account
+    * gpio : not required if not installing on a Raspberry Pi (used for accessing the Pi's GPIO pins)
 
-* Active the venv:  
+* Switch to the homeassistant user:
+  * $ sudo -u homeassistant -H -s
+  * Notes:
+    * -H : set HOME env variable
+    * -s : run the shell specified by the SHELL env variable or...
 
-$ source pyvenv_esp32/bin/activate  
+* Create install folder, assigning ownership to the homeassistant account:
+  * $ cd /srv
+  * $ sudo mkdir homeassistant
+  * $ sudo chown homeassistant:homeassistant homeassistant
 
-Note: To deactivate it later, type deactivate\<enter\> at the command prompt.
+* Create a python virtual env for Home Assistant, and activate (change into) it:
+  * $ cd /srv/homeassistant
+  * $ python3 -m venv .
+  * $ source bin/activate
+    * Note: To deactivate it later, type deactivate\<enter\> at the command prompt.
 
 * Ensure using latest version of pip:  
-$ python -m pip install pip --upgrade
+  * (homeassistant) $ python3 -m pip install pip --upgrade
 
-* Install [ESPTool](https://github.com/espressif/esptool):  
-$ python -m pip install esptool
+* Install other prerequisite packages:  
+  * (homeassistant) $ python3 -m pip install wheel
 
-* Install [rshell](https://github.com/dhylands/rshell):  
-$ python -m pip install rshell
-
-
-$ python3 -m pip install homeassistant
-
+* Install Home Assistant
+  * $ (homeassistant) python3 -m pip install homeassistant
