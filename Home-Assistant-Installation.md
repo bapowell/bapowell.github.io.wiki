@@ -21,10 +21,12 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
 See: <https://www.home-assistant.io/docs/installation/raspberry-pi/>
 
 * Create a python virtual env for Home Assistant:
-$ python3 -m venv pyvenv_esp32
+  $ python3 -m venv pyvenv_esp32
 
 * Active the venv:  
+
 $ source pyvenv_esp32/bin/activate  
+
 Note: To deactivate it later, type deactivate\<enter\> at the command prompt.
 
 * Ensure using latest version of pip:  
