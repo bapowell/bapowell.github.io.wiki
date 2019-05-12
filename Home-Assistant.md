@@ -7,7 +7,7 @@
 
 ## MQTT server (mosquitto)
 
-See: [[Mosquitto Installation (Debian stretch)|Mosquitto--Installation]]
+See: [[Mosquitto Installation (section: Debian stretch)|Mosquitto---Installation]]
 
 * Install mosquitto
 $ sudo apt-get install python3-venv
