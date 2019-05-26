@@ -53,6 +53,15 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
 * Install Home Assistant
   * (homeassistant) $ python3 -m pip install homeassistant
 
+### Updating
+
+* $ sudo -u homeassistant -H -s
+* $ source /srv/homeassistant/bin/activate
+* (homeassistant) $ python3 -m pip install --upgrade homeassistant
+  * might also try: (homeassistant) $ python3 -m pip install --upgrade --upgrade-strategy only-if-needed homeassistant
+* (homeassistant) $ python3 -m pip install --upgrade home-assistant-frontend
+  * might also try: (homeassistant) $ python3 -m pip install --upgrade --upgrade-strategy only-if-needed home-assistant-frontend
+
 ### Starting
 
 * $ sudo -u homeassistant -H -s
@@ -60,9 +69,3 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
 * (homeassistant) $ hass
   * Note: When run the first time after installation it will complete the installation, automatically creating the .homeassistant configuration directory in the /home/homeassistant directory.
 * Open browser tab and go to http://ipaddress:8123.
-
-### Updating
-
-* $ sudo -u homeassistant -H -s
-* $ source /srv/homeassistant/bin/activate
-* (homeassistant) $ python3 -m pip install --upgrade homeassistant
