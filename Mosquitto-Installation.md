@@ -26,14 +26,20 @@ $ sudo apt-get install mosquitto
     * Created symlink /etc/systemd/system/multi-user.target.wants/mosquitto.service → /lib/systemd/system/mosquitto.service
   * ps -ef shows:
     * /usr/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf
-  * Status/start/stop:
-    * sudo systemctl status mosquitto.service 
-    * sudo systemctl start mosquitto.service 
-    * sudo systemctl stop mosquitto.service 
-  * Tail the log using either:
-    * sudo journalctl -f -u mosquitto -o cat
-    * sudo tail -f /var/log/mosquitto/mosquitto.log
-  * To enable Mosquitto to run automatically at boot and upon crashes:
-    * sudo systemctl enable mosquitto.service 
-  * To disable:
-    * sudo systemctl disable mosquitto.service
+
+## Service
+
+* Status/start/stop:
+  * sudo systemctl status mosquitto.service 
+  * sudo systemctl start mosquitto.service 
+  * sudo systemctl stop mosquitto.service 
+
+* Tail the log using either:
+  * sudo journalctl -f -u mosquitto -o cat
+  * sudo tail -f /var/log/mosquitto/mosquitto.log
+
+* To enable Mosquitto to run automatically at boot and upon crashes:
+  * sudo systemctl enable mosquitto.service 
+
+* To disable:
+  * sudo systemctl disable mosquitto.service
