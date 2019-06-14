@@ -27,16 +27,16 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
     * -m : create home directory for the account
     * gpio : not required if not installing on a Raspberry Pi (used for accessing the Pi's GPIO pins)
 
+* Create install folder, assigning ownership to the homeassistant account:
+  * $ cd /srv
+  * $ sudo mkdir homeassistant
+  * $ sudo chown homeassistant:homeassistant homeassistant
+
 * Switch to the homeassistant user:
   * $ sudo -u homeassistant -H -s
   * Notes:
     * -H : set HOME env variable
     * -s : run the shell specified by the SHELL env variable or...
-
-* Create install folder, assigning ownership to the homeassistant account:
-  * $ cd /srv
-  * $ sudo mkdir homeassistant
-  * $ sudo chown homeassistant:homeassistant homeassistant
 
 * Create a python virtual env for Home Assistant, and activate (change into) it:
   * $ cd /srv/homeassistant
