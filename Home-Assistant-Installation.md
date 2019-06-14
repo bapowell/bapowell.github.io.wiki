@@ -50,6 +50,11 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
 * Install other prerequisite packages:  
   * (homeassistant) $ python3 -m pip install wheel
 
+* (optional) Update outdated packages:
+  * (homeassistant) $ python3 -m pip list outdated
+  * examples:
+    * (homeassistant) $ python3 -m pip install --upgrade pip setuptools
+
 * Install Home Assistant
   * (homeassistant) $ python3 -m pip install homeassistant
 
