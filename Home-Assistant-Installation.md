@@ -82,10 +82,14 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
 * In the /etc/systemd/system folder, create a new file called: home-assistant@homeassistant.service, with the following content:
 >     [Unit]
 >     Description=Home Assistant
->     After=network-online.target
+>     # If running Mosquitto service on same server, then start after mosquitto:
+>     #After=network-online.target
+>     After=network.target mosquitto.service 
+>     
 >     [Service]
 >     Type=simple
 >     User=%i
 >     ExecStart=/srv/homeassistant/bin/hass -c "/home/%i/.homeassistant"
+>     
 >     [Install]
 >     WantedBy=multi-user.target
