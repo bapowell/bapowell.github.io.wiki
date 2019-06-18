@@ -74,3 +74,18 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
 * (homeassistant) $ hass
   * Note: When run the first time after installation it will complete the installation, automatically creating the .homeassistant configuration directory in the /home/homeassistant directory.
 * Open browser tab and go to http://ipaddress:8123.
+
+### Autostart (using systemd, e.g. on Ubuntu)
+
+* See: https://www.home-assistant.io/docs/autostart/systemd/
+* Note that root permissions via sudo will likely be needed to perform the following.
+* In the /etc/systemd/system folder, create a new file called: home-assistant@homeassistant.service, with the following content:
+>     [Unit]
+>     Description=Home Assistant
+>     After=network-online.target
+>     [Service]
+>     Type=simple
+>     User=%i
+>     ExecStart=/srv/homeassistant/bin/hass -c "/home/%i/.homeassistant"
+>     [Install]
+>     WantedBy=multi-user.target
