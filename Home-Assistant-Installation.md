@@ -90,6 +90,30 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
 >     Type=simple
 >     User=%i
 >     ExecStart=/srv/homeassistant/bin/hass -c "/home/%i/.homeassistant"
+>     # If want to restart the service automatically after a crash, uncomment the following two lines:
+>     #Restart=on-failure
+>     #RestartSec=5s
 >     
 >     [Install]
 >     WantedBy=multi-user.target
+
+* Reload systemd to make the daemon aware of the new config:
+  * $ sudo systemctl --system daemon-reload
+* Start/Stop/Restart the Home Assistant service:
+  * $ sudo systemctl start home-assistant@homeassistant.service
+  * $ sudo systemctl stop home-assistant@homeassistant.service
+  * $ sudo systemctl restart home-assistant@homeassistant.service
+* Get the status of the Home Assistant service:
+  * $ sudo systemctl status home-assistant@homeassistant.service
+* Enable the Home Assistant service to start automatically at boot:
+  * $ sudo systemctl enable home-assistant@homeassistant.service
+* Disable the automatic start:
+  * $ sudo systemctl disable home-assistant@homeassistant.service
+* Logging output:
+  * $ sudo journalctl -f -u home-assistant@homeassistant.service
+  * To view only the error lines:
+  * $ sudo journalctl -f -u home-assistant@homeassistant.service | grep -i 'error'
+* Restart the system and then watch the log output by combining the above commands using && :
+  * $ sudo systemctl restart home-assistant@homeassistant.service && sudo journalctl -f -u home-assistant@homeassistant.service
+
+
