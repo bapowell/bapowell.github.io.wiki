@@ -13,16 +13,11 @@ $ sudo apt-get install python-pip
 * Ensure virtualenv is installed:  
 $ pip2 install virtualenv     # installed to ~/.local/lib/python2.7/site-packages
 
+* Create a python2 virtual environment for ESPHome:
+$ python2 -m virtualenv --python=python2.7 <DIR>    # where <DIR> might be something like ~/esphome_pyvenv 
 
-python2 -m virtualenv <DIR>
-source <DIR>/bin/activate
-
-
-* Create a python virtual env for esp32-related work:  
-$ python3 -m venv pyvenv_esp32
-
-* Active the venv:  
-$ source pyvenv_esp32/bin/activate  
+* Active the virtual environment:  
+$ source <DIR>/bin/activate
 Note: To deactivate it later, type deactivate\<enter\> at the command prompt.
 
 * Ensure using latest version of pip:  
