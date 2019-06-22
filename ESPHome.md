@@ -7,13 +7,15 @@ https://esphome.io
 
 * Python 2.7 installed (v2.7 because of platformio)
 
-* Ensure pip (i.e. pip2) is installed
+* Ensure pip (i.e. pip2) is installed  
+
 $ sudo apt-get install python-pip
 
 * Ensure virtualenv is installed:  
+
 $ pip2 install virtualenv     # installed to ~/.local/lib/python2.7/site-packages
 
-* Create a python2 virtual environment for ESPHome:
+* Create a python2 virtual environment for ESPHome:  
 $ python2 -m virtualenv --python=python2.7 <DIR>    # where <DIR> might be something like ~/esphome_pyvenv 
 
 * Active the virtual environment:  
