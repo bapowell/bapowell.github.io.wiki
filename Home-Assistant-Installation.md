@@ -20,6 +20,8 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
 
 * See: https://www.home-assistant.io/docs/installation/raspberry-pi/
 
+### Initial Install
+
 * Add a "homeassistant" user account (used only for running Home Assistant):
   * $ sudo useradd -rm homeassistant -G dialout,gpio
   * Notes:
@@ -64,8 +66,12 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
 * $ source /srv/homeassistant/bin/activate
 * (homeassistant) $ python3 -m pip install --upgrade homeassistant
   * might also try: (homeassistant) $ python3 -m pip install --upgrade --upgrade-strategy only-if-needed homeassistant
-* (homeassistant) $ python3 -m pip install --upgrade home-assistant-frontend
-  * might also try: (homeassistant) $ python3 -m pip install --upgrade --upgrade-strategy only-if-needed home-assistant-frontend
+* Frontend:
+  * Manually updating the frontend, as shown below, typically isn't necessary; hass itself, upon startup, will attempt to pip install the latest appropriate home-assistant-frontend package. You can see this in the hass log.
+    * Sometimes hass' attempt to update the frontend package will fail. See the following for info and tips:
+      * https://github.com/home-assistant/home-assistant/issues/24968
+  * (homeassistant) $ python3 -m pip install --upgrade home-assistant-frontend
+    * might also try: (homeassistant) $ python3 -m pip install --upgrade --upgrade-strategy only-if-needed home-assistant-frontend
 
 ### Starting
 
@@ -75,7 +81,7 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
   * Note: When run the first time after installation it will complete the installation, automatically creating the .homeassistant configuration directory in the /home/homeassistant directory.
 * Open browser tab and go to http://ipaddress:8123.
 
-### Autostart (using systemd, e.g. on Ubuntu)
+## Autostart / Service (using systemd, e.g. on Ubuntu)
 
 * See: https://www.home-assistant.io/docs/autostart/systemd/
 * Note that root permissions via sudo will likely be needed to perform the following.
