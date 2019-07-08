@@ -72,6 +72,7 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
       * https://github.com/home-assistant/home-assistant/issues/24968
   * (homeassistant) $ python3 -m pip install --upgrade home-assistant-frontend
     * might also try: (homeassistant) $ python3 -m pip install --upgrade --upgrade-strategy only-if-needed home-assistant-frontend
+    * install a specific version: (homeassistant) $ python3 -m pip install home-assistant-frontend==20190626.0
 
 ### Starting
 
@@ -81,7 +82,7 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
   * Note: When run the first time after installation it will complete the installation, automatically creating the .homeassistant configuration directory in the /home/homeassistant directory.
 * Open browser tab and go to http://ipaddress:8123.
 
-## Autostart / Service (using systemd, e.g. on Ubuntu)
+### Autostart / Service  (using systemd, e.g. on Ubuntu)
 
 * See: https://www.home-assistant.io/docs/autostart/systemd/
 * Note that root permissions via sudo will likely be needed to perform the following.
