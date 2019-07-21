@@ -15,7 +15,7 @@ See: [[Mosquitto Installation (section: Debian Stretch)|Mosquitto-Installation]]
 
 $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
 
-### Buster-Lite
+### Buster-Lite (python3 is already installed)
 
 $ sudo apt-get install python3-dev python3-venv libffi-dev libssl-dev
 
