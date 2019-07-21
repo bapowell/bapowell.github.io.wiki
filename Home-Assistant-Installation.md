@@ -28,11 +28,13 @@ $ sudo apt-get install python3-dev python3-venv libffi-dev libssl-dev
 ### Initial Install
 
 * Add a "homeassistant" user account (used only for running Home Assistant):
-  * $ sudo useradd -rm homeassistant -G dialout,gpio
+  * $ sudo useradd -rm homeassistant -G dialout,gpio,i2c
   * Notes:
     * -r : create a system account
     * -m : create home directory for the account
+    * dialout : required for certain controllers, e.g. Z-Wave, Zigbee
     * gpio : not required if not installing on a Raspberry Pi (used for accessing the Pi's GPIO pins)
+    * i2c : not required if not installing on a Raspberry Pi
 
 * Create install folder, assigning ownership to the homeassistant account:
   * $ cd /srv
