@@ -96,10 +96,13 @@ $ sudo apt-get install python3-dev python3-venv libffi-dev libssl-dev
 * In the /etc/systemd/system folder, create a new file called: home-assistant@homeassistant.service, with the following content:
 >     [Unit]
 >     Description=Home Assistant
+>     # Uncomment the following to wait for network to be up before starting:
+>     After=network-online.target
 >     # If running Mosquitto service on same server, then start after mosquitto:
->     #After=network-online.target
->     After=network.target mosquitto.service 
->     
+>     #After=network.target mosquitto.service 
+>     # If running MySensors Gateway service on same server, then start after it:
+>     #After=network.target mysgw.service
+>
 >     [Service]
 >     Type=simple
 >     User=%i
