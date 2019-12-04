@@ -3,21 +3,17 @@
 https://www.home-assistant.io/
 
 
-# Prerequisites (Debian-Stretch | Raspbian-Buster-Lite)
+# Prerequisites (Debian-Stretch | Debian-Buster | Raspbian-Buster-Lite)
 
 ## MQTT server (mosquitto)
 
-See: [[Mosquitto Installation (section: Debian Stretch)|Mosquitto-Installation]]
+See: [[Mosquitto Installation (section: Debian buster)|Mosquitto-Installation]]
 
 ## Other packages
 
-### Stretch
+* Note: python3 may already be installed
 
 $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
-
-### Buster-Lite (python3 is already installed)
-
-$ sudo apt-get install python3-dev python3-venv libffi-dev libssl-dev
 
 # Installation
 
