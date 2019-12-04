@@ -1,7 +1,7 @@
 # References
 <https://mosquitto.org/download/>
 
-# Debian stretch
+# Debian buster
 
 ## Add repository
 
