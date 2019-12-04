@@ -13,17 +13,17 @@ $ sudo apt-key add mosquitto-repo.gpg.key
 
 $ cd /etc/apt/sources.list.d/
 
-$ sudo wget http://repo.mosquitto.org/debian/mosquitto-stretch.list
+$ sudo wget http://repo.mosquitto.org/debian/mosquitto-buster.list
 
-$ sudo apt-get update
+$ sudo apt update
 
 ## Install
 
-$ sudo apt-get install mosquitto
+$ sudo apt install mosquitto
 
 * This also sets mosquitto up as a systemd service, and starts it:
   * Output from install:
-    * Created symlink /etc/systemd/system/multi-user.target.wants/mosquitto.service → /lib/systemd/system/mosquitto.service
+    * Created symlink /etc/systemd/system/multi-user.target.wants/mosquitto.service → /lib/systemd/system/mosquitto.service.
   * ps -ef shows:
     * /usr/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf
 
