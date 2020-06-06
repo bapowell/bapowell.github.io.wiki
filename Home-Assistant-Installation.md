@@ -67,7 +67,10 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev au
 
 * $ sudo -u homeassistant -H -s
 * $ source /srv/homeassistant/bin/activate
-* (homeassistant) $ python3 -m pip install --upgrade homeassistant
+* Ensure pip and related core packages are up to date:
+  * (homeassistant) $ python3 -m pip install --upgrade pip setuptools wheel
+* Update homeassistant:
+  * (homeassistant) $ python3 -m pip install --upgrade homeassistant
   * might also try: (homeassistant) $ python3 -m pip install --upgrade --upgrade-strategy only-if-needed homeassistant
 * Frontend:
   * Manually updating the frontend, as shown below, typically isn't necessary; hass itself, upon startup, will attempt to pip install the latest appropriate home-assistant-frontend package. You can see this in the hass log.
