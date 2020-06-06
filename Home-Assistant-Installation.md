@@ -13,7 +13,7 @@ See: [[Mosquitto Installation (section: Debian buster)|Mosquitto-Installation]]
 
 * Note: python3 may already be installed
 
-$ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev
+$ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev autoconf
 
 # Installation
 
