@@ -11,9 +11,9 @@ See: [[Mosquitto Installation (section: Debian buster)|Mosquitto-Installation]]
 
 ## Other packages
 
-* Note: python3 may already be installed
+* Note: python3 may already be installed, however a newer version may need to be installed (see Upgrade section below).
 
-$ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev autoconf
+$ sudo apt-get install python3 python3-dev python3-pip python3-venv libffi-dev libssl-dev libjpeg-dev libopenjp2-7 libtiff5 zlib1g-dev autoconf build-essential
 
 
 # Installation
@@ -63,6 +63,8 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev au
 
 * Install Home Assistant
   * (homeassistant) $ python3 -m pip install homeassistant
+  * Install a specific version:
+    * (homeassistant) $ python3 -m pip install homeassistant==0.113.1
 
 ### Updating
 
@@ -140,7 +142,7 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev au
 
 * See: https://realpython.com/installing-python/#how-to-install-python-on-linux
 
-### Example repeated here:
+#### Example repeated here:
 
 * Installation (note that this takes quite some time, especially on a Raspberry Pi):
   * $ sudo apt install make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev libncursesw5-dev xz-utils tk-dev
