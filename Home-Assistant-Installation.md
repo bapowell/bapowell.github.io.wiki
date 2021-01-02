@@ -3,7 +3,7 @@
 https://www.home-assistant.io/
 
 
-# Prerequisites (Debian-Stretch | Debian-Buster | Raspbian-Buster-Lite)
+# Prerequisites (Debian-Stretch | Debian-Buster | Raspbian-Buster)
 
 ## MQTT server (mosquitto)
 
@@ -14,6 +14,7 @@ See: [[Mosquitto Installation (section: Debian buster)|Mosquitto-Installation]]
 * Note: python3 may already be installed
 
 $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev autoconf
+
 
 # Installation
 
@@ -133,3 +134,29 @@ $ sudo apt-get install python3 python3-dev python3-venv libffi-dev libssl-dev au
   * $ sudo systemctl restart home-assistant@homeassistant.service && sudo journalctl -f -u home-assistant@homeassistant.service
 
 
+# Upgrade
+
+## Maybe need to update to a newer version of python
+
+* See: https://realpython.com/installing-python/#how-to-install-python-on-linux
+
+### Example repeated here:
+
+* Installation (note that this takes quite some time, especially on a Raspberry Pi):
+  * $ sudo apt install make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev libncursesw5-dev xz-utils tk-dev
+  * $ cd /tmp
+  * $ mkdir python39
+  * $ cd python39
+  * $ wget https://www.python.org/ftp/python/3.9.1/Python-3.9.1.tgz
+  * $ tar xvf Python-3.9.1.tgz 
+  * $ cd Python-3.9.1/
+  * $ ./configure --enable-optimizations --with-ensurepip=install
+  * $ make -j 4
+  * $ sudo make altinstall    # note: on Raspbian-buster this installed the python3.9 binary to /usr/local/bin
+
+* Run it:
+  * $ python3.9
+
+* Create a virtual env:
+  * $ python3.9 -m venv venvtest
+  * $ source venvtest/bin/activate
