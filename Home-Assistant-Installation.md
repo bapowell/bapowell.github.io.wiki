@@ -162,3 +162,13 @@ $ sudo apt-get install python3 python3-dev python3-pip python3-venv libffi-dev l
 * Create a virtual env:
   * $ python3.9 -m venv venvtest
   * $ source venvtest/bin/activate
+
+## Issues
+
+### "Unable to install package pillow==7.2.0"
+* Log showed that error message after upgrading to Python 3.9.x and HA v2020.12.2.
+* After googling, did the following:
+  * $ sudo apt install libjpeg-dev zlib1g-dev
+    * Shouldn't have been necessary, since already done at initial install, but it did seem to pull in more packages.
+  * $ (homeassistant) python -m pip install pillow==7.2.0
+    * Make sure you're in the HA venv.
