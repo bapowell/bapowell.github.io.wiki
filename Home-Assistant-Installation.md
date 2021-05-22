@@ -68,6 +68,8 @@ $ sudo apt-get install python3 python3-dev python3-pip python3-venv libffi-dev l
 
 ### Updating
 
+* See: https://www.home-assistant.io/common-tasks/core/
+* Stop existing instance, if currently running.
 * $ sudo -u homeassistant -H -s
 * $ source /srv/homeassistant/bin/activate
 * Ensure pip and related core packages are up to date:
