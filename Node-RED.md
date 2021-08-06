@@ -13,3 +13,8 @@
     * /usr/bin/node-red-*  scripts
     * /usr/lib/node_modules
   * The getting-started page has instructions for starting/stopping, running as a service, and starting automatically on boot.
+
+# Adding Nodes (to the palette)
+* <https://nodered.org/docs/user-guide/runtime/adding-nodes>
+* Common nodes to add:
+  * [node-red-dashboard](https://flows.nodered.org/node/node-red-dashboard)
