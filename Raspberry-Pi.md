@@ -15,4 +15,4 @@
 * [GPIO usage](https://www.raspberrypi.org/documentation/usage/gpio/README.md)
 
 # Node-RED
-* https://github.com/bapowell/bapowell.github.io/wiki/Node-RED
+* <https://github.com/bapowell/bapowell.github.io/wiki/Node-RED>
