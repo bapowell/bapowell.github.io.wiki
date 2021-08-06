@@ -3,7 +3,8 @@
 
 # Getting Started
 * [Installing/Running on Raspberry Pi](https://nodered.org/docs/getting-started/raspberrypi)
-  * User content installed under ~/.node-red
+  * Installation log: /var/log/nodered-install.log
+  * User content installed under ~/.node-red  (e.g. /home/pi/.node-red)
   * Global content installed to:
     * /usr/bin/node
     * /usr/bin/nodejs  (symlink to /etc/alternatives/nodejs, which symlinks back to /usr/bin/node)
@@ -11,3 +12,4 @@
     * /usr/bin/node-red-pi  (symlink to ../lib/node_modules/node-red/bin/node-red-pi
     * /usr/bin/node-red-*  scripts
     * /usr/lib/node_modules
+  * The getting-started page has instructions for starting/stopping, running as a service, and starting automatically on boot.
