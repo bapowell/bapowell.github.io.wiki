@@ -1,5 +1,13 @@
 # Intro
-[Official site](https://nodered.org/)
+* [Official site](https://nodered.org/)
 
 # Getting Started
-[Installing/Running on Raspberry Pi](https://nodered.org/docs/getting-started/raspberrypi)
+* [Installing/Running on Raspberry Pi](https://nodered.org/docs/getting-started/raspberrypi)
+  * User content installed under ~/.node-red
+  * Global content installed to:
+    * /usr/bin/node
+    * /usr/bin/nodejs  (symlink to /etc/alternatives/nodejs, which symlinks back to /usr/bin/node)
+    * /usr/bin/node-red  (symlink to ../lib/node_modules/node-red/red.js
+    * /usr/bin/node-red-pi  (symlink to ../lib/node_modules/node-red/bin/node-red-pi
+    * /usr/bin/node-red-*  scripts
+    * /usr/lib/node_modules
