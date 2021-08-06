@@ -7,9 +7,8 @@
 # Configuration
 * [raspi-config](https://www.raspberrypi.org/documentation/configuration/raspi-config.md)
 * [WiFi](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md)
-
-## [Remote Access](https://www.raspberrypi.org/documentation/remote-access/)
-* [SSH](https://www.raspberrypi.org/documentation/remote-access/ssh/README.md)
+* [Remote Access](https://www.raspberrypi.org/documentation/remote-access/)
+  * [SSH](https://www.raspberrypi.org/documentation/remote-access/ssh/README.md)
 
 # GPIO
 * [GPIO usage](https://www.raspberrypi.org/documentation/usage/gpio/README.md)
