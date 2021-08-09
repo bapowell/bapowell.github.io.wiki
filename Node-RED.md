@@ -1,5 +1,8 @@
 # Intro
 * [Official site](https://nodered.org/)
+* Docs/Help/Tutorials
+  * [Steve’s Node-Red Guide](http://stevesnoderedguide.com/)
+  * [Julian Knight's blog](https://it.knightnet.org.uk/)
 
 # Getting Started
 * [Installing/Running on Raspberry Pi](https://nodered.org/docs/getting-started/raspberrypi)
