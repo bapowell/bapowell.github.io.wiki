@@ -21,3 +21,13 @@
 * <https://nodered.org/docs/user-guide/runtime/adding-nodes>
 * Common nodes to add:
   * [node-red-dashboard](https://flows.nodered.org/node/node-red-dashboard)
+    * See Dashboard section below
+
+# Dashboard (node-red-dashboard)
+  * <https://flows.nodered.org/node/node-red-dashboard>
+  * Tutorials
+    * [Tutorial: Basic Node-RED Dashboard UI (Opto 22)](https://www.youtube.com/watch?v=Ho1vMuA43ks)
+    * <http://stevesnoderedguide.com/node-red-dashboard>
+    * <https://randomnerdtutorials.com/getting-started-with-node-red-dashboard/>
+
+
