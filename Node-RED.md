@@ -3,6 +3,7 @@
 * Docs/Help/Tutorials
   * [Steve’s Node-Red Guide](http://stevesnoderedguide.com/)
   * [Julian Knight's blog](https://it.knightnet.org.uk/)
+  * [Tutorial video series from Opto 22](https://www.youtube.com/watch?v=3AR432bguOY&list=RDCMUCu4VaBjPynEA8mn9Gf2KKYQ)
 
 # Getting Started
 * [Installing/Running on Raspberry Pi](https://nodered.org/docs/getting-started/raspberrypi)
