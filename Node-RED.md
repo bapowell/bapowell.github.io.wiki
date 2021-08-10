@@ -22,7 +22,7 @@
 * <https://nodered.org/docs/user-guide/runtime/adding-nodes>
 * Common nodes to add:
   * [node-red-dashboard](https://flows.nodered.org/node/node-red-dashboard)
-    * See [Dashboard](Dashboard) section below
+    * See [Dashboard](#dashboard-header) section below
 
 [Dashboard](#dashboard-header)
   * Node name: node-red-dashboard
