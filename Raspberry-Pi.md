@@ -5,7 +5,7 @@
 * [Getting Started](https://projects.raspberrypi.org/en/pathways/getting-started-with-raspberry-pi)
 * Upgrading
   * sudo apt update && sudo apt full-upgrade
-    * See [Upgrading Raspberry Pi OS](https://www.raspberrypi.org/documentation/computers/os.html)  (old link: <https://www.raspberrypi.org/documentation/raspbian/updating.md>)
+    * See [Upgrading Raspberry Pi OS](https://www.raspberrypi.org/documentation/computers/os.html)  _([old link](https://www.raspberrypi.org/documentation/raspbian/updating.md))_
 
 # Configuration
 * [raspi-config](https://www.raspberrypi.org/documentation/computers/configuration.html)  _([old link](https://www.raspberrypi.org/documentation/configuration/raspi-config.md))_
